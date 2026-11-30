@@ -3,8 +3,11 @@ import { getT } from "next-i18next/server";
 import { getTours } from "@/lib/api";
 import { TourCard } from "@/components/tours/TourCard";
 import { TourFilters } from "@/components/tours/TourFilters";
+import { TourPagination } from "@/components/tours/TourPagination";
 import { metaT } from "@/lib/utils";
 import type { Metadata } from "next";
+
+const PAGE_SIZE = 24;
 
 interface Props {
     params: Promise<{ lng: string }>;
@@ -13,6 +16,7 @@ interface Props {
         category?: string;
         country?: string;
         destination?: string;
+        page?: string;
     }>;
 }
 
@@ -38,12 +42,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ToursPage({ params, searchParams }: Props) {
     const { lng } = await params;
-    const { search, category, country, destination } = await searchParams;
+    const { search, category, country, destination, page: pageParam } = await searchParams;
+    const page = Math.max(1, Number.parseInt(pageParam ?? "1", 10) || 1);
     const { t } = await getT("tours", { lng });
 
     let tours: Awaited<ReturnType<typeof getTours>>["items"] = [];
     let loadError: string | null = null;
     let total = 0;
+    let pages = 1;
 
     try {
         const response = await getTours({
@@ -52,17 +58,19 @@ export default async function ToursPage({ params, searchParams }: Props) {
             category,
             country,
             destination,
-            page_size: 24,
+            page,
+            page_size: PAGE_SIZE,
         });
         tours = response.items;
         total = response.total;
+        pages = response.pages ?? Math.ceil(response.total / PAGE_SIZE);
     } catch (err) {
         loadError = err instanceof Error ? err.message : "Xatolik yuz berdi";
     }
 
     return (
         <div className="min-h-screen bg-background pb-20">
-            <div className="relative min-h-[60vh] md:min-h-screen flex items-center justify-center overflow-hidden -mx-4 mb-12">
+            <div className="relative min-h-[50vh] md:min-h-[62vh] flex items-end justify-center overflow-hidden -mx-4 mb-12 pb-16 md:pb-24">
                 <img
                     src="/images/tours_image.png"
                     alt={t("title")}
@@ -92,12 +100,20 @@ export default async function ToursPage({ params, searchParams }: Props) {
                 ) : tours.length === 0 ? (
                     <div className="text-center py-20 text-muted-foreground">{t("no_results")}</div>
                 ) : (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
                         {tours.map((tour) => (
                             <TourCard key={tour.id} tour={tour} viewLabel={t("view_tour")} />
                         ))}
                     </div>
                 )}
+
+                <TourPagination
+                    lng={lng}
+                    page={page}
+                    pages={pages}
+                    query={{ search, category, country, destination }}
+                    labels={{ prev: t("prev_page"), next: t("next_page") }}
+                />
             </div>
         </div>
     );

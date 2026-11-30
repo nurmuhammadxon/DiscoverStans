@@ -6,7 +6,7 @@ import { useParams } from "next/navigation";
 import { Plus, Pencil, Trash2, Star, Loader2, Globe } from "lucide-react";
 import { useT } from "next-i18next/client";
 
-import { getTours, deleteTour, updateTour } from "@/lib/api";
+import { getAllTours, deleteTour, updateTour } from "@/lib/api";
 import { showSuccess, showError } from "@/lib/toast";
 import type { Tour } from "@/types";
 import { cn } from "@/lib/utils";
@@ -50,8 +50,8 @@ export default function AdminToursPage() {
         setIsLoading(true);
         setError(null);
         try {
-            const res = await getTours({ page_size: 50 });
-            setTours(res.items);
+            // Barcha turlarni olish (backend limiti 50 — sahifalab yuklanadi)
+            setTours(await getAllTours());
         } catch (err) {
             setError(err instanceof Error ? err.message : t("tours.load_error"));
         } finally {

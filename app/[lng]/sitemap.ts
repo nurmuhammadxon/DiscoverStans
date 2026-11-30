@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getTours } from "@/lib/api";
+import { getAllTours } from "@/lib/api";
 
 const BASE_URL = "https://discover-stans.uz";
 const STATIC_PATHS = ["", "/tours", "/about", "/services", "/contact"];
@@ -25,7 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
 
     try {
-        const { items } = await getTours({ page_size: 1000 });
+        const items = await getAllTours();
         for (const lng of LOCALES) {
             for (const tour of items) {
                 entries.push({

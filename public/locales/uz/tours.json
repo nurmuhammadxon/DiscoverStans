@@ -71,5 +71,7 @@
     "shopping": "Xarid qilish",
     "duration_minutes": "daqiqa",
     "total": "Jami",
-    "som_currency": "so'm"
+    "som_currency": "so'm",
+    "prev_page": "Oldingi",
+    "next_page": "Keyingi"
 }
