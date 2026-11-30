@@ -4,10 +4,10 @@ import { useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { useT } from "next-i18next/client";
-import { ChevronLeft, ChevronRight, MapPin, ArrowUpRight } from "lucide-react";
-import { getMediaUrl } from "@/lib/media";
-import { localizedText, localizedHref } from "@/lib/utils";
-import { TourImagePlaceholder } from "@/components/tours/TourImagePlaceholder";
+import { ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
+import { localizedHref } from "@/lib/utils";
+import { TourCard } from "@/components/tours/TourCard";
+import { SectionHeading } from "@/components/shared/section-heading";
 import type { Tour } from "@/types";
 import { Button } from "../ui/button";
 
@@ -62,29 +62,24 @@ export function PopularTours({ tours }: { tours: Tour[] }) {
     }
 
     return (
-        <section className="py-15 md:py-10 bg-background">
+        <section className="py-20 md:py-28 bg-background">
             <div className="mx-auto max-w-7xl px-4">
                 <div className="flex items-end justify-between mb-10">
-                    <div>
-                        <div className="text-accent text-sm font-semibold uppercase tracking-wide mb-2">
-                            {t("popular.eyebrow")}
-                        </div>
-                        <h2 className="text-3xl md:text-4xl font-bold text-primary">
-                            {t("popular.title")}
-                        </h2>
-                    </div>
+                    <SectionHeading eyebrow={t("popular.eyebrow")} title={t("popular.title")} />
 
                     <div className="hidden sm:flex items-center gap-2">
                         <Button
                             onClick={() => scroll("left")}
                             aria-label="Chapga"
-                            className="h-10 w-10 rounded-full border border-accent bg-white flex items-center justify-center text-accent hover:bg-accent hover:text-white transition-colors cursor-pointer"                        >
+                            className="h-12 w-12 rounded-full border border-border bg-white flex items-center justify-center text-primary hover:bg-primary hover:text-white hover:border-primary transition-colors cursor-pointer"
+                        >
                             <ChevronLeft className="h-4 w-4" />
                         </Button>
                         <Button
                             onClick={() => scroll("right")}
                             aria-label="O'ngga"
-                            className="h-10 w-10 rounded-full border border-accent bg-white flex items-center justify-center text-accent hover:bg-accent hover:text-white transition-colors cursor-pointer"                        >
+                            className="h-12 w-12 rounded-full border border-border bg-white flex items-center justify-center text-primary hover:bg-primary hover:text-white hover:border-primary transition-colors cursor-pointer"
+                        >
                             <ChevronRight className="h-4 w-4" />
                         </Button>
                     </div>
@@ -97,77 +92,28 @@ export function PopularTours({ tours }: { tours: Tour[] }) {
                 onMouseMove={onMouseMove}
                 onMouseUp={endDrag}
                 onMouseLeave={endDrag}
-                className={`flex gap-5 overflow-x-auto pb-4 px-4 md:px-[max(1rem,calc((100vw-80rem)/2+1rem))] snap-x snap-mandatory scroll-smooth select-none [-ms-overflow-style:none] scrollbar-none [&::-webkit-scrollbar]:hidden ${isMouseDown ? "cursor-grabbing scroll-auto" : "cursor-grab"
+                className={`flex gap-6 overflow-x-auto pt-2 pb-8 px-4 md:px-[max(1rem,calc((100vw-80rem)/2+1rem))] snap-x snap-mandatory scroll-smooth select-none [-ms-overflow-style:none] scrollbar-none [&::-webkit-scrollbar]:hidden ${isMouseDown ? "cursor-grabbing scroll-auto" : "cursor-grab"
                     }`}
             >
-                {tours.map((tour) => {
-                    const title = localizedText(tour.title, lng);
-                    const shortDescription = localizedText(tour.short_description, lng);
-                    const countryName = tour.countries?.[0]
-                        ? localizedText(tour.countries[0].name, lng)
-                        : "";
-                    const imageUrl = getMediaUrl(tour.cover_image ?? tour.images?.[0]);
-
-                    return (
-                        <Link
-                            key={tour.id}
-                            href={localizedHref(lng, `/tours/${tour.slug}`)}
-                            onClick={onCardClick}
-                            draggable={false}
-                            className="group snap-start shrink-0 w-70 md:w-[320px] rounded-2xl overflow-hidden bg-card ring-1 ring-border hover:ring-primary/30 transition-all duration-300"
-                        >
-                            <div className="relative h-52 bg-muted overflow-hidden">
-                                {imageUrl ? (
-                                    <img
-                                        src={imageUrl}
-                                        alt={title}
-                                        draggable={false}
-                                        className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none"
-                                    />
-                                ) : (
-                                    <TourImagePlaceholder className="h-full w-full" />
-                                )}
-                                <div className="absolute top-3 right-3 bg-white/95 backdrop-blur-sm rounded-full px-3 py-1.5 text-sm font-bold text-primary">
-                                    ${tour.price}
-                                </div>
-                            </div>
-
-                            <div className="p-5">
-                                {countryName && (
-                                    <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-2">
-                                        <MapPin className="h-3.5 w-3.5" />
-                                        {countryName}
-                                    </div>
-                                )}
-                                <h3 className="text-base font-bold text-foreground leading-snug mb-3 group-hover:text-primary transition-colors">
-                                    {title}
-                                </h3>
-                                <div className="flex items-center justify-between">
-                                    {shortDescription ? (
-                                        <p className="text-xs text-muted-foreground line-clamp-1 flex-1 mr-2">
-                                            {shortDescription}
-                                        </p>
-                                    ) : (
-                                        <span />
-                                    )}
-                                    <span className="flex items-center gap-1 text-sm font-semibold text-accent shrink-0">
-                                        {t("popular.view")}
-                                        <ArrowUpRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                                    </span>
-                                </div>
-                            </div>
-                        </Link>
-                    );
-                })}
+                {tours.map((tour) => (
+                    <div
+                        key={tour.id}
+                        onClickCapture={onCardClick}
+                        onDragStart={(e) => e.preventDefault()}
+                        className="snap-start shrink-0 w-[85vw] sm:w-85 flex [&>a]:w-full"
+                    >
+                        <TourCard tour={tour} viewLabel={t("popular.view")} />
+                    </div>
+                ))}
 
                 <Link
                     href={localizedHref(lng, "/tours")}
                     onClick={onCardClick}
                     draggable={false}
-                    className="group snap-start shrink-0 w-70 md:w-[320px] rounded-2xl bg-primary text-white flex flex-col items-center justify-center gap-3 p-8 text-center hover:bg-primary/90 transition-colors"
+                    className="group snap-start shrink-0 w-[85vw] sm:w-85 rounded-3xl bg-primary text-white flex flex-col items-center justify-center gap-4 p-8 text-center hover:bg-primary/90 transition-colors"
                 >
-                    <span className="text-lg font-bold">{t("popular.view_all")}</span>
-                    <span className="h-10 w-10 rounded-full bg-white/15 flex items-center justify-center group-hover:translate-x-1 transition-transform">
+                    <span className="font-[family-name:var(--font-display)] text-2xl">{t("popular.view_all")}</span>
+                    <span className="h-12 w-12 rounded-full bg-accent flex items-center justify-center group-hover:translate-x-1 transition-transform">
                         <ArrowUpRight className="h-4 w-4" />
                     </span>
                 </Link>

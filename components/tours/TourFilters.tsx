@@ -101,6 +101,8 @@ export function TourFilters({ resultCount }: TourFiltersProps) {
 
     function updateParams(next: Record<string, string | null>) {
         const nextParams = new URLSearchParams(searchParams.toString());
+        // Filtr o'zgarganda har doim 1-sahifaga qaytamiz
+        nextParams.delete("page");
         Object.entries(next).forEach(([key, value]) => {
             if (value) {
                 nextParams.set(key, value);

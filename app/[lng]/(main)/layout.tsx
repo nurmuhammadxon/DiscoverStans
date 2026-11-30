@@ -39,7 +39,7 @@ export default async function MainLayout({
         </span>
       </div> */}
 
-      <div className="pt-9">
+      <div>
         <Header />
         <main>{children}</main>
         <Footer lng={lng} />

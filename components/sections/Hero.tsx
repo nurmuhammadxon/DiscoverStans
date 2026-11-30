@@ -10,6 +10,11 @@ import { cn } from "@/lib/utils";
 import { useLocalizedHref } from "@/hooks/use-localized-href";
 import { HeroSearch } from "./HeroSearch";
 
+// Registon maydoni — Hans-Jürgen Weinhardt, Unsplash (bepul litsenziya)
+// https://unsplash.com/photos/JRpE5XBwlg0
+const HERO_IMAGE =
+    "https://images.unsplash.com/photo-1733586092622-1b3201e802a5?auto=format&fit=crop&w=2400&q=80";
+
 const SLIDE_COUNT = 6;
 const ROTATE_INTERVAL = 4500;
 
@@ -33,13 +38,16 @@ export function Hero() {
         <section className="relative min-h-screen flex flex-col">
             <div className="absolute inset-0 overflow-hidden">
                 <Image
-                    src="/images/hero_image.png"
+                    src={HERO_IMAGE}
                     alt="Registon maydoni, Samarqand"
                     fill
                     priority
-                    className="object-cover"
+                    sizes="100vw"
+                    className="object-cover object-[50%_60%] animate-[hero-zoom_20s_ease-out_forwards]"
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/30 to-black/10" />
+                {/* Matn o'qilishi uchun: chapdan va pastdan qoraytirish */}
+                <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/30 to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-black/30" />
             </div>
             <div className="hidden md:flex flex-col items-center gap-3 absolute right-6 top-1/2 -translate-y-1/2 z-20">
                 <Button
@@ -87,7 +95,7 @@ export function Hero() {
                     </div>
 
                     <div key={index} className="animate-in fade-in slide-in-from-bottom-3 duration-700">
-                        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.05] max-w-3xl min-h-20 md:min-h-32.5 lg:min-h-38.75 line-clamp-2">
+                        <h1 className="text-4xl md:text-6xl lg:text-7xl font-semibold text-white leading-[1.05] max-w-3xl min-h-20 md:min-h-32.5 lg:min-h-38.75 line-clamp-2">
                             {t(`hero.slide_${index + 1}_title`)}
                         </h1>
                         <p className="mt-6 text-base md:text-lg text-white/80 max-w-xl leading-relaxed min-h-13 md:min-h-15 line-clamp-2">

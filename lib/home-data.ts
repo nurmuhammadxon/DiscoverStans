@@ -4,7 +4,7 @@ import type { Tour, Country, Review, SiteStats } from "@/types";
 export interface HomePageData {
     featuredTours: Tour[];
     totalTours: number;
-    countries: (Country & { tourCount: number })[];
+    countries: (Country & { tourCount: number; fallbackImage?: string })[];
     reviews: Review[];
     siteStats: SiteStats | null;
 }
@@ -12,7 +12,7 @@ export interface HomePageData {
 export async function getHomePageData(lng: string): Promise<HomePageData> {
     let featuredTours: Tour[] = [];
     let totalTours = 0;
-    let countries: (Country & { tourCount: number })[] = [];
+    let countries: (Country & { tourCount: number; fallbackImage?: string })[] = [];
     let reviews: Review[] = [];
     let siteStats: SiteStats | null = null;
 
@@ -36,12 +36,19 @@ export async function getHomePageData(lng: string): Promise<HomePageData> {
                 countryList.value.map(async (c) => {
                     try {
                         const res = await getTours({ lang: lng, country: c.slug, page_size: 1 });
-                        return { ...c, tourCount: res?.total || 0 };
+                        const firstTour = res?.items?.[0];
+                        return {
+                            ...c,
+                            tourCount: res?.total || 0,
+                            // Davlatga rasm yuklanmagan bo'lsa, uning birinchi turi rasmini ishlatamiz
+                            fallbackImage: firstTour?.cover_image ?? firstTour?.images?.[0],
+                        };
                     } catch {
                         return { ...c, tourCount: 0 };
                     }
                 })
             );
+            countries = countries.filter((c) => c.tourCount > 0).sort((a, b) => b.tourCount - a.tourCount);
         } catch (err) {
             console.error("Countries map xatosi:", err);
         }

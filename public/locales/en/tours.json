@@ -71,5 +71,7 @@
     "shopping": "Shopping",
     "duration_minutes": "min",
     "total": "Total",
-    "som_currency": "UZS"
+    "som_currency": "UZS",
+    "prev_page": "Previous",
+    "next_page": "Next"
 }

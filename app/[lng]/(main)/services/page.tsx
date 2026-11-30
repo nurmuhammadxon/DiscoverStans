@@ -36,20 +36,20 @@ export default async function ServicesPage({ params }: Props) {
 
     return (
         <div className="min-h-screen bg-background">
-            <div className="relative min-h-screen flex items-center justify-center overflow-hidden mb-16">
+            <div className="relative min-h-[60vh] md:min-h-[70vh] flex items-end justify-center overflow-hidden pb-16 md:pb-24 mb-20">
                 <img
                     src="/images/service_image.png"
                     alt={t("title")}
                     className="absolute inset-0 h-full w-full object-cover"
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/35 to-black/10" />
+                <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-black/20" />
 
                 <div className="relative z-10 w-full mx-auto max-w-3xl px-4 text-center">
                     <div className="flex items-center justify-center gap-2 text-white text-sm font-medium tracking-wide uppercase mb-4">
                         <MapPin className="h-4 w-4" />
                         {t("eyebrow")}
                     </div>
-                    <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.05]">
+                    <h1 className="text-4xl md:text-6xl lg:text-7xl font-semibold text-white leading-[1.05]">
                         {t("title")}
                     </h1>
                     <p className="mt-6 text-base md:text-lg text-white/80 max-w-xl mx-auto leading-relaxed">
@@ -58,7 +58,7 @@ export default async function ServicesPage({ params }: Props) {
                 </div>
             </div>
 
-            <div className="mx-auto max-w-6xl px-4 pb-20">
+            <div className="mx-auto max-w-6xl px-4 pb-24">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     {SERVICE_KEYS.map((key) => (
                         <ServiceCard

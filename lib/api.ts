@@ -189,6 +189,21 @@ export function getTours(params: Record<string, string | number | undefined> = {
     return api.get<unknown, PaginatedResponse<Tour>>("/tours", { params: filteredParams });
 }
 
+/** Backend bitta so'rovda ko'pi bilan 50 ta tur qaytaradi (page_size <= 50). */
+export const TOURS_MAX_PAGE_SIZE = 50;
+
+/** Barcha turlarni sahifama-sahifa yuklab, bitta ro'yxat qilib qaytaradi. */
+export async function getAllTours(params: Record<string, string | number | undefined> = {}) {
+    const first = await getTours({ ...params, page: 1, page_size: TOURS_MAX_PAGE_SIZE });
+    const totalPages = first.pages ?? Math.ceil(first.total / TOURS_MAX_PAGE_SIZE);
+    const rest = await Promise.all(
+        Array.from({ length: Math.max(0, totalPages - 1) }, (_, i) =>
+            getTours({ ...params, page: i + 2, page_size: TOURS_MAX_PAGE_SIZE })
+        )
+    );
+    return [first, ...rest].flatMap((r) => r.items);
+}
+
 export const getTourBySlug = (slug: string, lang: string) =>
     api.get<unknown, Tour>(`/tours/${slug}`, { params: { lang } });
 

@@ -16,12 +16,10 @@ export default async function Home({ params }: Props) {
   return (
     <>
       <Hero />
-      <div className="max-w-7xl mx-auto px-4 py-16">
-        {featuredTours.length > 0 && <PopularTours tours={featuredTours} />}
-        <Stats totalTours={totalTours} reviews={reviews} siteStats={siteStats} />
-        {countries.length > 0 && <Destinations countries={countries} />}
-        {reviews.length > 0 && <Testimonials reviews={reviews} />}
-      </div>
+      {featuredTours.length > 0 && <PopularTours tours={featuredTours} />}
+      <Stats totalTours={totalTours} reviews={reviews} siteStats={siteStats} />
+      {countries.length > 0 && <Destinations countries={countries} />}
+      {reviews.length > 0 && <Testimonials reviews={reviews} />}
     </>
   );
 }

@@ -47,13 +47,13 @@ export default async function AboutPage({ params }: Props) {
 
     return (
         <section className="min-h-screen bg-background pb-10">
-            <div className="relative min-h-screen flex items-end overflow-hidden mb-16">
+            <div className="relative min-h-[65vh] md:min-h-[78vh] flex items-end overflow-hidden mb-20">
                 <img
                     src="/images/about_image.png"
                     alt={t("title")}
                     className="absolute inset-0 h-full w-full object-cover"
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/35 to-black/10" />
+                <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-black/20" />
 
                 <div className="relative z-10 w-full mx-auto max-w-7xl px-4 pb-20 md:pb-28">
                     <div className="flex items-center gap-2 text-white/80 text-sm font-bold tracking-wide uppercase mb-4">
@@ -61,40 +61,42 @@ export default async function AboutPage({ params }: Props) {
                         {t("eyebrow")}
                     </div>
 
-                    <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.05] max-w-3xl">
+                    <h1 className="text-4xl md:text-6xl lg:text-7xl font-semibold text-white leading-[1.05] max-w-3xl">
                         {t("title")}
                     </h1>
 
-                    <p className="mt-6 text-base md:text-lg text-white/80 max-w-xl leading-relaxed">
-                        {t("story")}
-                    </p>
                 </div>
             </div>
             <div className="mx-auto max-w-4xl px-4">
-                <div className="text-center mb-16">
-                    <p className="text-lg text-foreground/80 leading-relaxed">{t("story")}</p>
+                <div className="text-center mb-20">
+                    <p className="font-[family-name:var(--font-display)] text-2xl md:text-3xl text-primary leading-snug">
+                        {t("story")}
+                    </p>
+                    <div className="mx-auto mt-8 h-px w-24 bg-accent" />
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-16">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-20">
                     {values.map((value, i) => {
                         const Icon = VALUE_ICONS[i];
                         return (
-                            <div key={i} className="rounded-2xl bg-muted/50 p-6">
-                                <div className="h-11 w-11 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                                    <Icon className="h-5 w-5 text-primary" />
+                            <div key={i} className="rounded-3xl bg-card ring-1 ring-border/70 shadow-sm p-7 hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                                <div className="h-14 w-14 rounded-2xl bg-accent/10 flex items-center justify-center mb-5">
+                                    <Icon className="h-6 w-6 text-accent" />
                                 </div>
-                                <h3 className="font-bold text-primary mb-1.5">{value.title}</h3>
+                                <h3 className="text-lg font-semibold text-primary mb-2">{value.title}</h3>
                                 <p className="text-sm text-muted-foreground leading-relaxed">{value.text}</p>
                             </div>
                         );
                     })}
                 </div>
-                <div className="rounded-2xl bg-primary text-white p-8 md:p-10 text-center">
-                    <h2 className="text-2xl font-bold mb-2">{t("cta_title")}</h2>
-                    <p className="text-white/80 mb-6 max-w-md mx-auto">{t("cta_subtitle")}</p>
+                <div className="relative overflow-hidden rounded-[2rem] bg-primary text-white p-10 md:p-16 text-center">
+                    <div className="absolute -top-20 -left-20 h-64 w-64 rounded-full bg-accent/25 blur-3xl" />
+                    <div className="absolute -bottom-24 -right-16 h-64 w-64 rounded-full bg-secondary/30 blur-3xl" />
+                    <h2 className="relative text-3xl md:text-5xl font-semibold mb-4">{t("cta_title")}</h2>
+                    <p className="relative text-white/75 mb-8 max-w-md mx-auto text-lg">{t("cta_subtitle")}</p>
                     <Link
                         href={localizedHref(lng, "/tours")}
                         className={cn(
-                            "inline-flex items-center gap-2 rounded-full bg-accent text-accent-foreground px-6 py-3 text-sm font-semibold hover:bg-accent/90 transition-colors"
+                            "relative inline-flex items-center gap-2 rounded-full bg-accent text-white px-8 py-4 text-base font-semibold shadow-lg shadow-black/20 hover:bg-accent/90 hover:-translate-y-0.5 transition-all"
                         )}
                     >
                         <Compass className="h-4 w-4" />

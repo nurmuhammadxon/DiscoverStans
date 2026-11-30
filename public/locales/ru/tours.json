@@ -70,5 +70,7 @@
     "guided_tour": "Экскурсия с гидом",
     "shopping": "Шоппинг",
     "duration_minutes": "мин",
-    "som_currency": "сум"
+    "som_currency": "сум",
+    "prev_page": "Назад",
+    "next_page": "Далее"
 }

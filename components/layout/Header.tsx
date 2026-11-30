@@ -82,7 +82,7 @@ export function Header() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${isTransparent
         ? "bg-transparent"
-        : "bg-background backdrop-blur-md shadow-md"
+        : "bg-background/85 backdrop-blur-xl shadow-[0_1px_0_0_var(--border),0_8px_24px_-12px_rgb(0_0_0/0.15)]"
         }`}
     >
       <nav className="mx-auto max-w-7xl px-4 flex items-center justify-between h-16 md:h-20">
@@ -93,7 +93,7 @@ export function Header() {
             highlightClassName="text-accent"
           />
         </Link>
-        <ul className="hidden md:flex items-center gap-8">
+        <ul className="hidden md:flex items-center gap-1 lg:gap-2">
           {NAV_LINKS.map((link) => {
             const href = withLocale(link.href);
             const isActive = pathname === href || pathname.endsWith(link.href);
@@ -101,20 +101,33 @@ export function Header() {
               <li key={link.href}>
                 <Link
                   href={withLocale(link.href)}
-                  className={`text-base font-bold transition-colors duration-500 delay-75 hover:text-accent ${isActive
-                    ? "text-accent"
-                    : isTransparent
-                      ? "text-white"
-                      : "text-muted-foreground"
-                    }`}
+                  className={cn(
+                    "relative px-4 py-2 rounded-full text-[15px] font-medium transition-colors duration-300",
+                    isActive
+                      ? isTransparent
+                        ? "text-white bg-white/15"
+                        : "text-primary bg-primary/8"
+                      : isTransparent
+                        ? "text-white/85 hover:text-white hover:bg-white/10"
+                        : "text-foreground/70 hover:text-primary hover:bg-primary/5"
+                  )}
                 >
                   {t(link.key)}
+                  {isActive && (
+                    <span className="absolute left-1/2 -bottom-0.5 h-1 w-1 -translate-x-1/2 rounded-full bg-accent" />
+                  )}
                 </Link>
               </li>
             );
           })}
         </ul>
         <div className="hidden md:flex items-center gap-3">
+          <Link
+            href={withLocale("/tours")}
+            className="hidden lg:inline-flex items-center rounded-full bg-accent px-5 h-10 text-sm font-semibold text-white shadow-md shadow-accent/25 hover:bg-accent/90 hover:-translate-y-0.5 transition-all"
+          >
+            {t("nav.book")}
+          </Link>
           <DropdownMenu>
             <DropdownMenuTrigger
               style={{ borderRadius: "9999px" }}
@@ -216,13 +229,13 @@ export function Header() {
             </SheetTrigger>
             <SheetContent side="right" className="w-72">
               <div className="flex flex-col gap-6 mt-10 px-4">
-                <ul className="flex flex-col gap-4">
+                <ul className="flex flex-col gap-1">
                   {NAV_LINKS.map((link) => (
                     <li key={link.href}>
                       <Link
                         href={withLocale(link.href)}
                         onClick={() => setMobileOpen(false)}
-                        className="text-base font-medium text-foreground"
+                        className="block rounded-xl px-3 py-2.5 text-lg font-medium text-foreground hover:bg-muted transition-colors"
                       >
                         {t(link.key)}
                       </Link>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Playfair_Display, Geist_Mono } from "next/font/google";
 import { AuthProvider } from "@/contexts/AuthContext";
 import {
   initServerI18next,
@@ -13,9 +13,18 @@ import { Toaster } from "@/components/ui/sonner";
 import i18nConfig from "../../i18n.config";
 import "../globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+// Asosiy matn shrifti — lotin va kirill (rus tili) uchun
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  display: "swap",
+});
+
+// Sarlavhalar uchun nafis serif shrift
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -154,8 +163,8 @@ export default async function RootLayout({
   const resources = getResources(i18n);
 
   return (
-    <html lang={lng}>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    <html lang={lng} className={`${inter.variable} ${playfair.variable} ${geistMono.variable}`}>
+      <body className="antialiased">
         <NextTopLoader color="var(--primary)" showSpinner={false} height={3} />
         <I18nProvider
           fallbackLng={i18nConfig.fallbackLng}

@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useT } from "next-i18next/client";
-import { cn } from "@/lib/utils";
 import type { SiteStats } from "@/types";
 
 interface Review {
@@ -36,35 +35,26 @@ function useCountUp(target: number, start: boolean, duration = 1500) {
     return value;
 }
 
-function StatCircle({
+function StatItem({
     value,
     suffix,
     label,
-    offset,
     start,
 }: {
     value: number;
     suffix: string;
     label: string;
-    offset: string;
     start: boolean;
 }) {
     const count = useCountUp(value, start);
 
     return (
-        <div className={cn("relative flex flex-col items-center", offset)}>
-            <div className="relative h-40 w-40 md:h-44 md:w-44 rounded-full border border-accent/40 flex items-center justify-center">
-                <div className="h-32 w-32 md:h-36 md:w-36 rounded-full bg-primary/5 flex flex-col items-center justify-center text-center px-3">
-                    <span className="text-3xl md:text-4xl font-bold text-primary">
-                        {count.toLocaleString()}
-                        {suffix}
-                    </span>
-                    <span className="text-xs md:text-sm text-muted-foreground mt-1 leading-tight">
-                        {label}
-                    </span>
-                </div>
-                <span className="absolute top-3 right-3 h-2 w-2 rounded-full bg-accent" />
-            </div>
+        <div className="relative flex flex-col items-center text-center px-4 py-2">
+            <span className="font-[family-name:var(--font-display)] text-5xl md:text-6xl text-white tabular-nums">
+                {count.toLocaleString()}
+                <span className="text-accent">{suffix}</span>
+            </span>
+            <span className="mt-3 text-xs md:text-sm uppercase tracking-[0.18em] text-white/60">{label}</span>
         </div>
     );
 }
@@ -95,36 +85,43 @@ export function Stats({ totalTours, reviews = [], siteStats }: StatsProps) {
             ? Math.round((reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length / 5) * 100)
             : 95;
 
+    // Admin panelda 0–5 oralig'ida (reyting sifatida) kiritilgan bo'lsa, foizga aylantiramiz: 4.8 → 96%
+    const rawSatisfaction = siteStats?.satisfaction_percent ?? fallbackSatisfaction;
+    const satisfaction =
+        rawSatisfaction > 0 && rawSatisfaction <= 5 ? Math.round(rawSatisfaction * 20) : rawSatisfaction;
+
     const stats = [
-        { key: "years", value: siteStats?.years_experience ?? 12, suffix: "", offset: "md:mt-16" },
-        {
-            key: "satisfaction",
-            value: siteStats?.satisfaction_percent ?? fallbackSatisfaction,
-            suffix: "%",
-            offset: "",
-        },
-        {
-            key: "adventures",
-            value: siteStats?.completed_trips ?? totalTours,
-            suffix: "+",
-            offset: "md:mt-16",
-        },
-        { key: "travelers", value: siteStats?.happy_travelers ?? 9431, suffix: "+", offset: "" },
+        { key: "years", value: siteStats?.years_experience ?? 12, suffix: "" },
+        { key: "satisfaction", value: satisfaction, suffix: "%" },
+        { key: "adventures", value: siteStats?.completed_trips ?? totalTours, suffix: "+" },
+        { key: "travelers", value: siteStats?.happy_travelers ?? 9431, suffix: "+" },
     ];
 
     return (
-        <section ref={ref} className="py-10 md:py-8 bg-background">
-            <div className="mx-auto max-w-6xl px-4 grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-14 justify-items-center">
-                {stats.map((stat) => (
-                    <StatCircle
-                        key={stat.key}
-                        value={stat.value}
-                        suffix={stat.suffix}
-                        label={t(`stats.${stat.key}`)}
-                        offset={stat.offset}
-                        start={started}
-                    />
-                ))}
+        <section ref={ref} className="px-4">
+            <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-primary px-6 py-14 md:py-20">
+                {/* Nozik naqsh fon */}
+                <div
+                    aria-hidden
+                    className="absolute inset-0 opacity-[0.07]"
+                    style={{
+                        backgroundImage:
+                            "radial-gradient(circle at 1px 1px, white 1px, transparent 0)",
+                        backgroundSize: "22px 22px",
+                    }}
+                />
+                <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-accent/20 blur-3xl" />
+                <div className="relative grid grid-cols-2 md:grid-cols-4 gap-y-12 md:divide-x md:divide-white/10">
+                    {stats.map((stat) => (
+                        <StatItem
+                            key={stat.key}
+                            value={stat.value}
+                            suffix={stat.suffix}
+                            label={t(`stats.${stat.key}`)}
+                            start={started}
+                        />
+                    ))}
+                </div>
             </div>
         </section>
     );
