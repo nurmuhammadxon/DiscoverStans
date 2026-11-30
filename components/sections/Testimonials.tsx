@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import { useT } from "next-i18next/client";
-import { Star } from "lucide-react";
+import { Star, Quote } from "lucide-react";
+import { SectionHeading } from "@/components/shared/section-heading";
 import { cn } from "@/lib/utils";
 import type { Review } from "@/types";
 import { Button } from "../ui/button";
@@ -78,16 +79,14 @@ export function Testimonials({ reviews }: TestimonialsProps) {
   if (reviews.length === 0) return null;
 
   return (
-    <section className="py-10 md:py-8 bg-background">
+    <section className="py-20 md:py-28 bg-muted/50">
       <div className="mx-auto max-w-6xl px-4">
-        <div className="text-center mb-12">
-          <div className="text-accent text-sm font-semibold uppercase tracking-wide mb-2">
-            {t("testimonials.eyebrow")}
-          </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-primary">
-            {t("testimonials.title")}
-          </h2>
-        </div>
+        <SectionHeading
+          align="center"
+          className="mb-12"
+          eyebrow={t("testimonials.eyebrow")}
+          title={t("testimonials.title")}
+        />
       </div>
 
       <div
@@ -98,7 +97,7 @@ export function Testimonials({ reviews }: TestimonialsProps) {
         onMouseUp={endDrag}
         onMouseLeave={endDrag}
         className={cn(
-          "flex gap-5 overflow-x-auto pb-2 px-4 md:px-[max(1rem,calc((100vw-72rem)/2+1rem))] snap-x snap-mandatory scroll-smooth select-none",
+          "flex gap-6 overflow-x-auto pt-2 pb-6 px-4 md:px-[max(1rem,calc((100vw-72rem)/2+1rem))] snap-x snap-mandatory scroll-smooth select-none",
           "[-ms-overflow-style:none] scrollbar-width:none [&::-webkit-scrollbar]:hidden",
           isMouseDown ? "cursor-grabbing scroll-auto" : "cursor-grab"
         )}
@@ -109,8 +108,9 @@ export function Testimonials({ reviews }: TestimonialsProps) {
             onClickCapture={(e) => {
               if (wasDragged.current) e.preventDefault();
             }}
-            className="snap-start shrink-0 w-75 md:w-85 rounded-2xl bg-muted/60 p-6 flex flex-col"
+            className="relative snap-start shrink-0 w-75 md:w-95 rounded-3xl bg-card ring-1 ring-border/70 shadow-sm p-7 flex flex-col"
           >
+            <Quote className="absolute top-6 right-6 h-8 w-8 text-accent/20 pointer-events-none" />
             <div className="flex items-center gap-3 mb-4">
               <div
                 className={cn(
@@ -142,8 +142,8 @@ export function Testimonials({ reviews }: TestimonialsProps) {
               ))}
             </div>
 
-            <p className="text-sm text-foreground/80 leading-relaxed line-clamp-4 pointer-events-none">
-              {review.text}
+            <p className="text-[15px] text-foreground/80 leading-relaxed line-clamp-5 pointer-events-none">
+              &ldquo;{review.text}&rdquo;
             </p>
           </div>
         ))}

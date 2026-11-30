@@ -9,7 +9,7 @@ import { cn, localizedText, localizedHref } from "@/lib/utils";
 import { getMediaUrl } from "@/lib/media";
 import { TourImagePlaceholder } from "@/components/tours/TourImagePlaceholder";
 import type { Country } from "@/types";
-import { Button } from "../ui/button";
+import { SectionHeading } from "@/components/shared/section-heading";
 
 const COUNTRY_IMAGES: Record<string, string> = {
     uzbekistan: "/images/dest-toshkent.jpg",
@@ -28,7 +28,7 @@ function getCountryImage(slug: string) {
 const ROTATE_INTERVAL = 4000;
 
 interface DestinationsProps {
-    countries: (Country & { tourCount: number })[];
+    countries: (Country & { tourCount: number; fallbackImage?: string })[];
 }
 
 export function Destinations({ countries }: DestinationsProps) {
@@ -73,19 +73,15 @@ export function Destinations({ countries }: DestinationsProps) {
     }
 
     return (
-        <section className="py-15 md:py-10 bg-muted/40 overflow-hidden">
+        <section className="py-20 md:py-28 overflow-hidden">
             <div className="mx-auto max-w-7xl px-4">
-                <div className="mb-10 max-w-xl text-center mx-auto">
-                    <div className="text-accent text-sm font-semibold uppercase tracking-wide mb-2">
-                        {t("destinations.eyebrow")}
-                    </div>
-                    <h2 className="text-3xl md:text-4xl font-bold text-primary">
-                        {t("destinations.title")}
-                    </h2>
-                    <p className="mt-3 text-muted-foreground leading-relaxed">
-                        {t("destinations.subtitle")}
-                    </p>
-                </div>
+                <SectionHeading
+                    align="center"
+                    className="mb-12"
+                    eyebrow={t("destinations.eyebrow")}
+                    title={t("destinations.title")}
+                    subtitle={t("destinations.subtitle")}
+                />
             </div>
 
             <div
@@ -111,7 +107,7 @@ export function Destinations({ countries }: DestinationsProps) {
                     const zIndex = 30 - abs;
 
                     const destName = localizedText(dest.name, lng);
-                    const imageUrl = getMediaUrl(dest.cover_image);
+                    const imageUrl = getMediaUrl(dest.cover_image || dest.fallbackImage);
 
                     return (
                         <div
@@ -150,7 +146,7 @@ export function Destinations({ countries }: DestinationsProps) {
                             <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/15 to-transparent" />
 
                             <div className="absolute inset-0 flex flex-col justify-end p-5 text-left">
-                                <h3 className="text-xl md:text-2xl font-bold text-white">{destName}</h3>
+                                <h3 className="font-[family-name:var(--font-display)] text-2xl md:text-3xl text-white">{destName}</h3>
                                 <p className="text-xs md:text-sm text-white/70 mt-1">
                                     {dest.tourCount} {t("destinations.tours_count")}
                                 </p>

@@ -44,7 +44,7 @@ export async function Footer({ lng }: { lng: string }) {
         <footer className="bg-primary text-primary-foreground">
             <GirihBorder />
 
-            <div className="mx-auto max-w-7xl px-4 py-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
+            <div className="mx-auto max-w-7xl px-4 py-16 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
 
                 <div>
                     <SiteLogo textClassName="text-xl font-bold tracking-tight" highlightClassName="text-accent" />
@@ -143,7 +143,7 @@ export async function Footer({ lng }: { lng: string }) {
 
             </div>
 
-            <div className="mx-auto max-w-7xl px-4 pb-6 flex flex-col sm:flex-row items-center justify-center gap-x-6 gap-y-2 text-sm text-center">
+            <div className="mx-auto max-w-7xl px-4 py-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-x-6 gap-y-2 text-sm text-center text-primary-foreground/70">
                 <p>
                     © {year} {siteConfig.logo.name}
                     {siteConfig.logo.nameHighlight}. {t("footer.rights")}

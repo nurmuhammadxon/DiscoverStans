@@ -79,7 +79,7 @@ export default async function ToursPage({ params, searchParams }: Props) {
                 <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/35 to-black/10" />
 
                 <div className="relative z-10 w-full mx-auto max-w-3xl px-4 text-center">
-                    <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.05]">
+                    <h1 className="text-4xl md:text-6xl lg:text-7xl font-semibold text-white leading-[1.05]">
                         {t("title")}
                     </h1>
                     <p className="mt-6 text-base md:text-lg text-white/80 max-w-xl mx-auto leading-relaxed">

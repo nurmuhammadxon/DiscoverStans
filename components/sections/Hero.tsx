@@ -95,7 +95,7 @@ export function Hero() {
                     </div>
 
                     <div key={index} className="animate-in fade-in slide-in-from-bottom-3 duration-700">
-                        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.05] max-w-3xl min-h-20 md:min-h-32.5 lg:min-h-38.75 line-clamp-2">
+                        <h1 className="text-4xl md:text-6xl lg:text-7xl font-semibold text-white leading-[1.05] max-w-3xl min-h-20 md:min-h-32.5 lg:min-h-38.75 line-clamp-2">
                             {t(`hero.slide_${index + 1}_title`)}
                         </h1>
                         <p className="mt-6 text-base md:text-lg text-white/80 max-w-xl leading-relaxed min-h-13 md:min-h-15 line-clamp-2">
