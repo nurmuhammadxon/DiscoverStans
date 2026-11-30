@@ -4,7 +4,7 @@ import { getTours } from "@/lib/api";
 import { TourCard } from "@/components/tours/TourCard";
 import { TourFilters } from "@/components/tours/TourFilters";
 import { TourPagination } from "@/components/tours/TourPagination";
-import { metaT } from "@/lib/utils";
+import { metaT, localeAlternates } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Reveal } from "@/components/shared/reveal";
 
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
         title,
         description,
-        alternates: { canonical: "/tours" },
+        alternates: localeAlternates(lng, "/tours"),
         openGraph: {
             title,
             description,

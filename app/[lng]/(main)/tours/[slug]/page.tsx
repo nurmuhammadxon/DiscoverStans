@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getT } from "next-i18next/server";
 import { MapPin, Clock, ShieldCheck, UserRound, Activity, Check } from "lucide-react";
 import { getTourBySlug, getTours } from "@/lib/api";
-import { localizedText, localizedList } from "@/lib/utils";
+import { localizedText, localizedList, localeAlternates } from "@/lib/utils";
 import type { Metadata } from "next";
 import { getMediaUrl } from "@/lib/media";
 import { getUsdRate } from "@/lib/currency";
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
         title: `${title}${countryName ? ` — ${countryName}` : ""}`,
         description,
-        alternates: { canonical: `/tours/${slug}` },
+        alternates: localeAlternates(lng, `/tours/${slug}`),
         openGraph: {
             title,
             description,

@@ -1,7 +1,7 @@
 import { getT } from "next-i18next/server";
 import { Compass, ShieldCheck, Heart, Users } from "lucide-react";
 import Link from "next/link";
-import { cn, localizedHref } from "@/lib/utils";
+import { cn, localizedHref, localeAlternates } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Reveal } from "@/components/shared/reveal";
 
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
         title,
         description,
-        alternates: { canonical: "/about" },
+        alternates: localeAlternates(lng, "/about"),
         openGraph: {
             title,
             description,

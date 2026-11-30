@@ -2,7 +2,7 @@ import { getT } from "next-i18next/server";
 import { MapPin, Phone, Mail, Smartphone } from "lucide-react";
 import { GetInTouchSection } from "@/components/sections/GetInTouchSection";
 import { siteConfig, getLocalizedSiteField } from "@/lib/site-config";
-import { metaT } from "@/lib/utils";
+import { metaT, localeAlternates } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Reveal } from "@/components/shared/reveal";
 
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
         title,
         description,
-        alternates: { canonical: "/contact" },
+        alternates: localeAlternates(lng, "/contact"),
         openGraph: {
             title,
             description,

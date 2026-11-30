@@ -34,17 +34,58 @@ const geistMono = Geist_Mono({
 
 initServerI18next(i18nConfig);
 
-export async function generateMetadata(): Promise<Metadata> {
-  return {
-    metadataBase: new URL("https://discover-stans.uz"),
-    title: {
-      default: "DiscoverStans — O'zbekiston va Markaziy Osiyoga sayohat",
-      template: "%s | DiscoverStans",
-    },
+const SITE_URL = "https://discover-stans.uz";
 
+// Google va ijtimoiy tarmoqlarda chiqadigan sarlavha/izoh — har bir til uchun alohida.
+// Asosiy til ingliz (URL prefiksisiz), /uz va /ru — o'z tillarida.
+const SEO: Record<
+  string,
+  { title: string; description: string; ogLocale: string; imageAlt: string; keywords: string[] }
+> = {
+  en: {
+    title: "DiscoverStans — Tours in Uzbekistan & Central Asia",
+    description:
+      "Discover Uzbekistan and Central Asia with DiscoverStans: Samarkand, Bukhara and Khiva city tours, Silk Road journeys, Tajikistan's Seven Lakes and private guided trips with a licensed local operator.",
+    ogLocale: "en_US",
+    imageAlt: "DiscoverStans — Uzbekistan and Central Asia tours",
+    keywords: [
+      "DiscoverStans",
+      "Uzbekistan tours",
+      "Central Asia travel",
+      "Samarkand tour",
+      "Bukhara tour",
+      "Khiva tour",
+      "Silk Road tour Uzbekistan",
+      "Seven Lakes Tajikistan tour",
+      "Uzbekistan travel agency",
+      "Uzbekistan guided tours",
+      "private tours Uzbekistan",
+    ],
+  },
+  ru: {
+    title: "DiscoverStans — туры по Узбекистану и Центральной Азии",
+    description:
+      "Откройте Узбекистан и Центральную Азию с DiscoverStans: экскурсии по Самарканду, Бухаре и Хиве, путешествия по Шёлковому пути, Семь озёр Таджикистана и индивидуальные туры с лицензированным туроператором.",
+    ogLocale: "ru_RU",
+    imageAlt: "DiscoverStans — туры по Узбекистану и Центральной Азии",
+    keywords: [
+      "DiscoverStans",
+      "туры в Узбекистан",
+      "путешествие по Центральной Азии",
+      "экскурсия Самарканд",
+      "тур Бухара",
+      "тур Хива",
+      "Шёлковый путь тур",
+      "Семь озёр Таджикистан",
+      "туроператор Узбекистан",
+    ],
+  },
+  uz: {
+    title: "DiscoverStans — O'zbekiston va Markaziy Osiyoga sayohat",
     description:
       "DiscoverStans orqali O'zbekiston va Markaziy Osiyoning eng qiziqarli joylari, sayohat yo'nalishlari va turistik imkoniyatlarini kashf eting.",
-
+    ogLocale: "uz_UZ",
+    imageAlt: "DiscoverStans — O'zbekiston va Markaziy Osiyo sayohatlari",
     keywords: [
       "DiscoverStans",
       "O'zbekiston sayohat",
@@ -53,39 +94,45 @@ export async function generateMetadata(): Promise<Metadata> {
       "Samarqand tur",
       "Buxoro tur",
       "Xiva tur",
-      "Toshkent tur",
-      "Farg'ona vodiysi sayohat",
       "Ipak yo'li sayohat",
-      "Silk Road tour Uzbekistan",
-      "Central Asia travel",
-      "Uzbekistan travel agency",
-      "Uzbekistan guided tours",
-      "Uzbekistan tourism",
-      "arzon sayohat paketlari O'zbekiston",
       "guruh bilan sayohat O'zbekiston",
       "individual tur O'zbekiston",
-      "O'zbekiston turistik joylari",
-      "sayohat turlari Samarqand",
     ],
+  },
+};
 
-    authors: [
-      {
-        name: "DiscoverStans",
-        url: "https://discover-stans.uz",
-      },
-    ],
+const localeUrl = (lng: string) => (lng === "en" ? `${SITE_URL}/` : `${SITE_URL}/${lng}`);
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lng: string }>;
+}): Promise<Metadata> {
+  const { lng } = await params;
+  const seo = SEO[lng] ?? SEO.en;
+  const url = localeUrl(lng);
+
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: seo.title,
+      template: "%s | DiscoverStans",
+    },
+    description: seo.description,
+    keywords: seo.keywords,
+
+    authors: [{ name: "DiscoverStans", url: SITE_URL }],
     creator: "DiscoverStans",
     publisher: "DiscoverStans",
-
     category: "travel",
 
     alternates: {
-      canonical: "https://discover-stans.uz/",
+      canonical: url,
       languages: {
-        uz: "https://discover-stans.uz/",
-        ru: "https://discover-stans.uz/ru",
-        en: "https://discover-stans.uz/en",
+        en: localeUrl("en"),
+        ru: localeUrl("ru"),
+        uz: localeUrl("uz"),
+        "x-default": localeUrl("en"),
       },
     },
 
@@ -93,7 +140,6 @@ export async function generateMetadata(): Promise<Metadata> {
       index: true,
       follow: true,
       nocache: false,
-
       googleBot: {
         index: true,
         follow: true,
@@ -105,29 +151,22 @@ export async function generateMetadata(): Promise<Metadata> {
     },
 
     openGraph: {
-      title: "DiscoverStans — O'zbekiston va Markaziy Osiyoga sayohat",
-      description:
-        "O'zbekiston va Markaziy Osiyoning eng qiziqarli joylari, sayohat yo'nalishlari va turistik imkoniyatlarini DiscoverStans bilan kashf eting.",
-      url: "https://discover-stans.uz/",
+      title: seo.title,
+      description: seo.description,
+      url,
       siteName: "DiscoverStans",
-      locale: "uz_UZ",
+      locale: seo.ogLocale,
+      alternateLocale: Object.values(SEO)
+        .map((s) => s.ogLocale)
+        .filter((l) => l !== seo.ogLocale),
       type: "website",
-
-      images: [
-        {
-          url: "/images/hero_image.png",
-          width: 1200,
-          height: 630,
-          alt: "DiscoverStans — O'zbekiston va Markaziy Osiyo sayohatlari",
-        },
-      ],
+      images: [{ url: "/images/hero_image.png", width: 1200, height: 630, alt: seo.imageAlt }],
     },
 
     twitter: {
       card: "summary_large_image",
-      title: "DiscoverStans — O'zbekiston va Markaziy Osiyoga sayohat",
-      description:
-        "O'zbekiston va Markaziy Osiyoning eng qiziqarli joylari va sayohat yo'nalishlarini DiscoverStans bilan kashf eting.",
+      title: seo.title,
+      description: seo.description,
       images: ["/images/hero_image.png"],
     },
 
