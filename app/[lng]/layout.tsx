@@ -80,6 +80,43 @@ const SEO: Record<
       "туроператор Узбекистан",
     ],
   },
+  de: {
+    title: "DiscoverStans — Reisen nach Usbekistan & Zentralasien",
+    description:
+      "Entdecken Sie Usbekistan und Zentralasien mit DiscoverStans: Stadtführungen in Samarkand, Buchara und Chiwa, Reisen entlang der Seidenstraße, die Sieben Seen in Tadschikistan und private Touren mit einem lizenzierten lokalen Reiseveranstalter.",
+    ogLocale: "de_DE",
+    imageAlt: "DiscoverStans — Reisen nach Usbekistan und Zentralasien",
+    keywords: [
+      "DiscoverStans",
+      "Usbekistan Reise",
+      "Usbekistan Rundreise",
+      "Zentralasien Reise",
+      "Samarkand Tour",
+      "Buchara Tour",
+      "Chiwa Tour",
+      "Seidenstraße Reise",
+      "Sieben Seen Tadschikistan",
+      "Reiseveranstalter Usbekistan",
+    ],
+  },
+  ja: {
+    title: "DiscoverStans — ウズベキスタン・中央アジアのツアー",
+    description:
+      "DiscoverStansでウズベキスタンと中央アジアを旅しよう。サマルカンド・ブハラ・ヒヴァの市内観光、シルクロードの旅、タジキスタンの七つの湖、認可を受けた現地旅行会社によるプライベートツアー。",
+    ogLocale: "ja_JP",
+    imageAlt: "DiscoverStans — ウズベキスタン・中央アジアのツアー",
+    keywords: [
+      "DiscoverStans",
+      "ウズベキスタン ツアー",
+      "ウズベキスタン 旅行",
+      "中央アジア 旅行",
+      "サマルカンド ツアー",
+      "ブハラ",
+      "ヒヴァ",
+      "シルクロード 旅行",
+      "現地旅行会社 ウズベキスタン",
+    ],
+  },
   uz: {
     title: "DiscoverStans — O'zbekiston va Markaziy Osiyoga sayohat",
     description:
@@ -132,6 +169,8 @@ export async function generateMetadata({
         en: localeUrl("en"),
         ru: localeUrl("ru"),
         uz: localeUrl("uz"),
+        de: localeUrl("de"),
+        ja: localeUrl("ja"),
         "x-default": localeUrl("en"),
       },
     },

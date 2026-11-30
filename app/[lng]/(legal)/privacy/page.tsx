@@ -32,7 +32,8 @@ export default async function PrivacyPage({ params }: Props) {
     const { t } = await getT("legal", { lng });
 
     const contentLocale = resolvePrivacyLocale(lng);
-    const isRuFallback = lng === "ru";
+    // Hujjat faqat uz/en tilida — boshqa tillarda inglizcha matn va ogohlantirish
+    const isRuFallback = lng !== "uz" && lng !== "en";
 
     return (
         <>

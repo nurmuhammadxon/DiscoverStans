@@ -34,6 +34,8 @@ const LANGUAGES = [
   { code: "en", label: "English", },
   { code: "uz", label: "O'zbekcha", },
   { code: "ru", label: "Русский", },
+  { code: "de", label: "Deutsch", },
+  { code: "ja", label: "日本語", },
 ];
 
 export function Header() {

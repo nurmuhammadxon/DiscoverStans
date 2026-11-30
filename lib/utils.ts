@@ -11,7 +11,8 @@ export function localizedText(
 ): string {
   if (!value) return "";
   if (typeof value === "string") return value;
-  return value[lang as "uz" | "ru" | "en"] ?? value.uz ?? value.en ?? value.ru ?? "";
+  // Backend kontenti uz/ru/en tillarida; de/ja uchun inglizcha matn ko'rsatiladi
+  return value[lang as "uz" | "ru" | "en"] ?? value.en ?? value.uz ?? value.ru ?? "";
 }
 
 export function localizedList(
@@ -20,7 +21,7 @@ export function localizedList(
 ): string[] {
   if (!value) return [];
   if (Array.isArray(value)) return value;
-  return value[lang as "uz" | "ru" | "en"] ?? value.uz ?? value.en ?? value.ru ?? [];
+  return value[lang as "uz" | "ru" | "en"] ?? value.en ?? value.uz ?? value.ru ?? [];
 }
 
 export function localizedHref(
@@ -52,6 +53,8 @@ export function localeAlternates(lng: string, path: string) {
       en: href("en"),
       ru: href("ru"),
       uz: href("uz"),
+      de: href("de"),
+      ja: href("ja"),
       "x-default": href("en"),
     },
   };
