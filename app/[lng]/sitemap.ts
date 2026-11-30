@@ -3,7 +3,7 @@ import { getAllTours } from "@/lib/api";
 
 const BASE_URL = "https://discover-stans.uz";
 const STATIC_PATHS = ["", "/tours", "/about", "/services", "/contact"];
-const LOCALES = ["uz", "ru", "en"];
+const LOCALES = ["en", "uz", "ru", "de", "ja"];
 
 function localizedUrl(path: string, lng: string) {
     const prefix = lng === "en" ? "" : `/${lng}`;

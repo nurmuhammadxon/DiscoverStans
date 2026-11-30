@@ -182,9 +182,18 @@ export async function logoutRequest() {
     clearTokens();
 }
 
+/** Backend kontenti faqat uz/ru/en tillarida. Boshqa tillar (de, ja) uchun inglizcha so'raymiz. */
+const BACKEND_LANGS = ["uz", "ru", "en"];
+export function backendLang(lang?: string) {
+    if (!lang) return lang;
+    return BACKEND_LANGS.includes(lang) ? lang : "en";
+}
+
 export function getTours(params: Record<string, string | number | undefined> = {}) {
     const filteredParams = Object.fromEntries(
-        Object.entries(params).filter(([, v]) => v !== undefined)
+        Object.entries({ ...params, lang: backendLang(params.lang as string | undefined) }).filter(
+            ([, v]) => v !== undefined
+        )
     );
     return api.get<unknown, PaginatedResponse<Tour>>("/tours", { params: filteredParams });
 }
@@ -205,7 +214,7 @@ export async function getAllTours(params: Record<string, string | number | undef
 }
 
 export const getTourBySlug = (slug: string, lang: string) =>
-    api.get<unknown, Tour>(`/tours/${slug}`, { params: { lang } });
+    api.get<unknown, Tour>(`/tours/${slug}`, { params: { lang: backendLang(lang) } });
 
 export const getCountries = () =>
     api.get<unknown, Country[]>("/countries");
