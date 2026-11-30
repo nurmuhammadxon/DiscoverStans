@@ -4,6 +4,7 @@ import { GetInTouchSection } from "@/components/sections/GetInTouchSection";
 import { siteConfig, getLocalizedSiteField } from "@/lib/site-config";
 import { metaT } from "@/lib/utils";
 import type { Metadata } from "next";
+import { Reveal } from "@/components/shared/reveal";
 
 interface Props {
     params: Promise<{ lng: string }>;
@@ -60,7 +61,7 @@ export default async function ContactPage({ params }: Props) {
             </div>
             <div className="mx-auto max-w-6xl px-4">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24">
-                    <div className="rounded-3xl bg-card ring-1 ring-border/70 shadow-sm p-7 hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                    <Reveal delay={0} className="rounded-3xl bg-card ring-1 ring-border/70 shadow-sm p-7 hover:shadow-lg transition-shadow">
                         <div className="flex items-center gap-3 mb-5">
                             <span className="h-12 w-12 rounded-2xl bg-accent/10 flex items-center justify-center shrink-0">
                                 <MapPin className="h-4.5 w-4.5 text-accent" />
@@ -74,9 +75,9 @@ export default async function ContactPage({ params }: Props) {
                             <p className="text-sm font-medium text-foreground">{t("operator_title")}</p>
                             <p className="text-sm text-muted-foreground">{siteConfig.operator.name}</p>
                         </div>
-                    </div>
+                    </Reveal>
 
-                    <div className="rounded-3xl bg-card ring-1 ring-border/70 shadow-sm p-7 hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                    <Reveal delay={110} className="rounded-3xl bg-card ring-1 ring-border/70 shadow-sm p-7 hover:shadow-lg transition-shadow">
                         <div className="flex items-center gap-3 mb-5">
                             <span className="h-12 w-12 rounded-2xl bg-accent/10 flex items-center justify-center shrink-0">
                                 <Phone className="h-4.5 w-4.5 text-accent" />
@@ -102,9 +103,9 @@ export default async function ContactPage({ params }: Props) {
                                 </div>
                             )}
                         </div>
-                    </div>
+                    </Reveal>
 
-                    <div className="rounded-3xl bg-card ring-1 ring-border/70 shadow-sm p-7 hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                    <Reveal delay={220} className="rounded-3xl bg-card ring-1 ring-border/70 shadow-sm p-7 hover:shadow-lg transition-shadow">
                         <div className="flex items-center gap-3 mb-5">
                             <span className="h-12 w-12 rounded-2xl bg-accent/10 flex items-center justify-center shrink-0">
                                 <Mail className="h-4.5 w-4.5 text-accent" />
@@ -131,7 +132,7 @@ export default async function ContactPage({ params }: Props) {
                                 </p>
                             </div>
                         </div>
-                    </div>
+                    </Reveal>
                 </div>
             </div>
 

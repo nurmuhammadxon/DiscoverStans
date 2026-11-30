@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { Reveal } from "./reveal";
 
 interface SectionHeadingProps {
     eyebrow?: string;
@@ -20,7 +21,7 @@ export function SectionHeading({
     inverted = false,
 }: SectionHeadingProps) {
     return (
-        <div className={cn(align === "center" && "text-center mx-auto max-w-2xl", className)}>
+        <Reveal className={cn(align === "center" && "text-center mx-auto max-w-2xl", className)}>
             {eyebrow && (
                 <div
                     className={cn(
@@ -52,6 +53,6 @@ export function SectionHeading({
                     {subtitle}
                 </p>
             )}
-        </div>
+        </Reveal>
     );
 }
