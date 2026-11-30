@@ -3,8 +3,9 @@ import { MapPin } from "lucide-react";
 import { ServiceCard } from "@/components/services/ServiceCard";
 import { GetInTouchSection } from "@/components/sections/GetInTouchSection";
 import { SERVICE_KEYS } from "@/lib/data/services";
-import { metaT } from "@/lib/utils";
+import { metaT, localeAlternates } from "@/lib/utils";
 import type { Metadata } from "next";
+import { Reveal } from "@/components/shared/reveal";
 
 interface Props {
     params: Promise<{ lng: string }>;
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
         title,
         description,
-        alternates: { canonical: "/services" },
+        alternates: localeAlternates(lng, "/services"),
         openGraph: {
             title,
             description,
@@ -60,13 +61,14 @@ export default async function ServicesPage({ params }: Props) {
 
             <div className="mx-auto max-w-6xl px-4 pb-24">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {SERVICE_KEYS.map((key) => (
+                    {SERVICE_KEYS.map((key, i) => (
+                        <Reveal key={key} delay={(i % 3) * 100}>
                         <ServiceCard
-                            key={key}
                             serviceKey={key}
                             title={t(`items.${key}.title`)}
                             text={t(`items.${key}.text`)}
                         />
+                        </Reveal>
                     ))}
                 </div>
             </div>

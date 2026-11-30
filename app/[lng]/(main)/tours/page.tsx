@@ -4,8 +4,9 @@ import { getTours } from "@/lib/api";
 import { TourCard } from "@/components/tours/TourCard";
 import { TourFilters } from "@/components/tours/TourFilters";
 import { TourPagination } from "@/components/tours/TourPagination";
-import { metaT } from "@/lib/utils";
+import { metaT, localeAlternates } from "@/lib/utils";
 import type { Metadata } from "next";
+import { Reveal } from "@/components/shared/reveal";
 
 const PAGE_SIZE = 24;
 
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
         title,
         description,
-        alternates: { canonical: "/tours" },
+        alternates: localeAlternates(lng, "/tours"),
         openGraph: {
             title,
             description,
@@ -101,8 +102,10 @@ export default async function ToursPage({ params, searchParams }: Props) {
                     <div className="text-center py-20 text-muted-foreground">{t("no_results")}</div>
                 ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
-                        {tours.map((tour) => (
-                            <TourCard key={tour.id} tour={tour} viewLabel={t("view_tour")} />
+                        {tours.map((tour, i) => (
+                            <Reveal key={tour.id} delay={(i % 3) * 90} className="flex [&>a]:w-full">
+                                <TourCard tour={tour} viewLabel={t("view_tour")} />
+                            </Reveal>
                         ))}
                     </div>
                 )}

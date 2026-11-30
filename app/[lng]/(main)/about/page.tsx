@@ -1,8 +1,9 @@
 import { getT } from "next-i18next/server";
 import { Compass, ShieldCheck, Heart, Users } from "lucide-react";
 import Link from "next/link";
-import { cn, localizedHref } from "@/lib/utils";
+import { cn, localizedHref, localeAlternates } from "@/lib/utils";
 import type { Metadata } from "next";
+import { Reveal } from "@/components/shared/reveal";
 
 interface Props {
     params: Promise<{ lng: string }>;
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
         title,
         description,
-        alternates: { canonical: "/about" },
+        alternates: localeAlternates(lng, "/about"),
         openGraph: {
             title,
             description,
@@ -68,27 +69,27 @@ export default async function AboutPage({ params }: Props) {
                 </div>
             </div>
             <div className="mx-auto max-w-4xl px-4">
-                <div className="text-center mb-20">
+                <Reveal className="text-center mb-20">
                     <p className="font-[family-name:var(--font-display)] text-2xl md:text-3xl text-primary leading-snug">
                         {t("story")}
                     </p>
                     <div className="mx-auto mt-8 h-px w-24 bg-accent" />
-                </div>
+                </Reveal>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-20">
                     {values.map((value, i) => {
                         const Icon = VALUE_ICONS[i];
                         return (
-                            <div key={i} className="rounded-3xl bg-card ring-1 ring-border/70 shadow-sm p-7 hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                            <Reveal key={i} delay={(i % 2) * 120} className="rounded-3xl bg-card ring-1 ring-border/70 shadow-sm p-7 hover:shadow-lg">
                                 <div className="h-14 w-14 rounded-2xl bg-accent/10 flex items-center justify-center mb-5">
                                     <Icon className="h-6 w-6 text-accent" />
                                 </div>
                                 <h3 className="text-lg font-semibold text-primary mb-2">{value.title}</h3>
                                 <p className="text-sm text-muted-foreground leading-relaxed">{value.text}</p>
-                            </div>
+                            </Reveal>
                         );
                     })}
                 </div>
-                <div className="relative overflow-hidden rounded-[2rem] bg-primary text-white p-10 md:p-16 text-center">
+                <Reveal from="scale" className="relative overflow-hidden rounded-[2rem] bg-brand-gradient text-white p-10 md:p-16 text-center shadow-2xl shadow-primary/20">
                     <div className="absolute -top-20 -left-20 h-64 w-64 rounded-full bg-accent/25 blur-3xl" />
                     <div className="absolute -bottom-24 -right-16 h-64 w-64 rounded-full bg-secondary/30 blur-3xl" />
                     <h2 className="relative text-3xl md:text-5xl font-semibold mb-4">{t("cta_title")}</h2>
@@ -102,7 +103,7 @@ export default async function AboutPage({ params }: Props) {
                         <Compass className="h-4 w-4" />
                         {t("cta_button")}
                     </Link>
-                </div>
+                </Reveal>
             </div>
         </section>
     );

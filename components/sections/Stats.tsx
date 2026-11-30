@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useT } from "next-i18next/client";
 import type { SiteStats } from "@/types";
+import { Reveal } from "@/components/shared/reveal";
 
 interface Review {
     rating: number;
@@ -99,7 +100,7 @@ export function Stats({ totalTours, reviews = [], siteStats }: StatsProps) {
 
     return (
         <section ref={ref} className="px-4">
-            <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-primary px-6 py-14 md:py-20">
+            <Reveal from="scale" className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-brand-gradient px-6 py-14 md:py-20 shadow-2xl shadow-primary/20">
                 {/* Nozik naqsh fon */}
                 <div
                     aria-hidden
@@ -122,7 +123,7 @@ export function Stats({ totalTours, reviews = [], siteStats }: StatsProps) {
                         />
                     ))}
                 </div>
-            </div>
+            </Reveal>
         </section>
     );
 }

@@ -40,3 +40,19 @@ export function metaT(
   const value = t(key);
   return value && value !== key ? value : t(fallbackKey);
 }
+/**
+ * SEO: sahifaning har bir tildagi manzili (canonical + hreflang).
+ * Ingliz tili — prefiksisiz (/tours), qolganlari — /uz/tours, /ru/tours.
+ */
+export function localeAlternates(lng: string, path: string) {
+  const href = (l: string) => (l === "en" ? path : path === "/" ? `/${l}` : `/${l}${path}`);
+  return {
+    canonical: href(lng),
+    languages: {
+      en: href("en"),
+      ru: href("ru"),
+      uz: href("uz"),
+      "x-default": href("en"),
+    },
+  };
+}
