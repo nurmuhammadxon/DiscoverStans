@@ -3,10 +3,12 @@ import Script from "next/script";
 // tawk.to jonli chat oynasi.
 // ID'lar tawk.to panelidan olinadi: Administration → Chat Widget → Direct Chat Link
 // (https://tawk.to/chat/PROPERTY_ID/WIDGET_ID).
-// Vercel'da NEXT_PUBLIC_TAWK_PROPERTY_ID va NEXT_PUBLIC_TAWK_WIDGET_ID qo'shilmaguncha
-// komponent hech narsa chiqarmaydi.
-const PROPERTY_ID = process.env.NEXT_PUBLIC_TAWK_PROPERTY_ID;
-const WIDGET_ID = process.env.NEXT_PUBLIC_TAWK_WIDGET_ID || "default";
+// Bu ID'lar maxfiy emas: ular baribir sahifa kodida hammaga ko'rinadi.
+// Boshqa widget kerak bo'lsa, NEXT_PUBLIC_TAWK_PROPERTY_ID / NEXT_PUBLIC_TAWK_WIDGET_ID
+// orqali almashtirish mumkin.
+const PROPERTY_ID =
+  process.env.NEXT_PUBLIC_TAWK_PROPERTY_ID || "6b1856c01540c041d6ca0728";
+const WIDGET_ID = process.env.NEXT_PUBLIC_TAWK_WIDGET_ID || "1k9bh5oso";
 
 export function TawkChat() {
   if (!PROPERTY_ID) return null;
