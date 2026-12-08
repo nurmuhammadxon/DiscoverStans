@@ -110,54 +110,55 @@ export function PopularTours({ tours }: { tours: Tour[] }) {
             </div>
 
             {/*
-              --edge: sarlavha bilan bir chiziqdan boshlanadigan chekka bo'shliq.
-              scroll-padding ham shu qiymatda — aks holda snap kartochkani ekranning
-              eng chetiga yopishtirib qo'yadi (avvalgi "chetga chiqib qolish" xatosi).
+              Karusel sarlavha bilan bir xil kenglikdagi konteyner ichida turadi — kartochkalar
+              ekran chetiga chiqib, qirqilib qolmaydi. scroll-padding ichki bo'shliqqa teng,
+              shuning uchun snap kartochkani konteyner chetiga to'g'ri tekislaydi.
               Chetlarda yumshoq so'nish (mask) faqat o'sha tomonda yana kartochka bo'lsa chiqadi.
             */}
-            <div
-                ref={scrollerRef}
-                onScroll={updateScrollState}
-                onMouseDown={onMouseDown}
-                onMouseMove={onMouseMove}
-                onMouseUp={endDrag}
-                onMouseLeave={endDrag}
-                style={{ ["--edge" as string]: "max(1rem, calc((100vw - 80rem) / 2 + 1rem))" }}
-                className={cn(
-                    "tours-scroller flex gap-6 overflow-x-auto pt-3 pb-10 px-(--edge) scroll-px-(--edge) snap-x snap-mandatory scroll-smooth select-none [-ms-overflow-style:none] scrollbar-none [&::-webkit-scrollbar]:hidden",
-                    canLeft && "fade-left",
-                    canRight && "fade-right",
-                    isMouseDown ? "cursor-grabbing scroll-auto snap-none" : "cursor-grab"
-                )}
-            >
-                {tours.map((tour, i) => (
-                    <Reveal
-                        key={tour.id}
-                        from="right"
-                        delay={Math.min(i, 5) * 90}
-                        className="snap-start shrink-0 w-[82vw] sm:w-85 flex [&>a]:w-full"
-                    >
-                        <div
-                            onClickCapture={onCardClick}
-                            onDragStart={(e) => e.preventDefault()}
-                            className="flex w-full [&>a]:w-full"
-                        >
-                            <TourCard tour={tour} viewLabel={t("popular.view")} />
-                        </div>
-                    </Reveal>
-                ))}
-
-                <Link
-                    href={localizedHref(lng, "/tours")}
-                    onClick={onCardClick}
-                    draggable={false}
-                    className="group relative overflow-hidden snap-start shrink-0 w-[82vw] sm:w-85 rounded-3xl bg-brand-gradient text-white flex flex-col items-center justify-center gap-4 p-8 text-center shadow-sm hover:shadow-xl hover:shadow-primary/20 hover:-translate-y-1 transition-all duration-300"
+            <div className="mx-auto max-w-7xl px-4">
+                <div
+                    ref={scrollerRef}
+                    onScroll={updateScrollState}
+                    onMouseDown={onMouseDown}
+                    onMouseMove={onMouseMove}
+                    onMouseUp={endDrag}
+                    onMouseLeave={endDrag}
+                    className={cn(
+                        "tours-scroller -mx-2 flex gap-5 md:gap-6 overflow-x-auto pt-3 pb-10 px-2 scroll-px-2 snap-x snap-mandatory scroll-smooth select-none [-ms-overflow-style:none] scrollbar-none [&::-webkit-scrollbar]:hidden",
+                        canLeft && "fade-left",
+                        canRight && "fade-right",
+                        isMouseDown ? "cursor-grabbing scroll-auto snap-none" : "cursor-grab"
+                    )}
                 >
-                    <span className="font-[family-name:var(--font-display)] text-2xl">{t("popular.view_all")}</span>
-                    <span className="h-12 w-12 rounded-full bg-accent flex items-center justify-center group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:rotate-12 transition-transform duration-300">
-                        <ArrowUpRight className="h-4 w-4" />
-                    </span>
-                </Link>
+                    {tours.map((tour, i) => (
+                        <Reveal
+                            key={tour.id}
+                            from="right"
+                            delay={Math.min(i, 5) * 90}
+                            className="snap-start shrink-0 w-[80%] sm:w-[calc((100%-1.5rem)/2.2)] lg:w-[calc((100%-3rem)/3.2)] flex [&>a]:w-full"
+                        >
+                            <div
+                                onClickCapture={onCardClick}
+                                onDragStart={(e) => e.preventDefault()}
+                                className="flex w-full [&>a]:w-full"
+                            >
+                                <TourCard tour={tour} viewLabel={t("popular.view")} />
+                            </div>
+                        </Reveal>
+                    ))}
+
+                    <Link
+                        href={localizedHref(lng, "/tours")}
+                        onClick={onCardClick}
+                        draggable={false}
+                        className="group relative overflow-hidden snap-start shrink-0 w-[80%] sm:w-[calc((100%-1.5rem)/2.2)] lg:w-[calc((100%-3rem)/3.2)] rounded-3xl bg-brand-gradient text-white flex flex-col items-center justify-center gap-4 p-8 text-center shadow-sm hover:shadow-xl hover:shadow-primary/20 hover:-translate-y-1 transition-all duration-300"
+                    >
+                        <span className="font-[family-name:var(--font-display)] text-2xl">{t("popular.view_all")}</span>
+                        <span className="h-12 w-12 rounded-full bg-accent flex items-center justify-center group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:rotate-12 transition-transform duration-300">
+                            <ArrowUpRight className="h-4 w-4" />
+                        </span>
+                    </Link>
+                </div>
             </div>
 
             {/* Aylantirish ko'rsatkichi */}

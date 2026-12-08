@@ -182,7 +182,7 @@
 
 /* ── Turlar karuseli: chetlarda yumshoq so'nish ── */
 .tours-scroller {
-  --fade: clamp(1.5rem, 6vw, 6rem);
+  --fade: clamp(1.5rem, 5vw, 4rem);
   -webkit-mask-image: linear-gradient(to right, #000, #000);
   mask-image: linear-gradient(to right, #000, #000);
 }
