@@ -26,6 +26,7 @@ Ma'lumotlarni qayta ishlovchi (operator): **Xayrullayev Azim Sodiq o'g'li**, YaT
 - IP-manzil;
 - Brauzer va qurilma turi;
 - Saytga tashrif sanasi/vaqti va ko'rilgan sahifalar (statistik/analitik maqsadlarda, masalan Google Analytics orqali).
+- Saytdagi jonli chat (tawk.to xizmati) orqali yuborilgan xabarlar va chatda ixtiyoriy qoldirilgan ism, email yoki telefon raqami.
 
 ### 2. MA'LUMOTLARDAN FOYDALANISH MAQSADLARI
 
@@ -65,7 +66,7 @@ Bunday so'rovlar ushbu hujjatning 7-bandida ko'rsatilgan aloqa orqali yuborilish
 
 ### 6. COOKIE-FAYLLAR
 
-Sayt foydalanuvchi tajribasini yaxshilash va statistik tahlil uchun cookie-fayllardan foydalanishi mumkin. Foydalanuvchi brauzer sozlamalari orqali cookie-fayllarni istalgan vaqtda o'chirishi yoki bloklashi mumkin, biroq bu saytning ba'zi funksiyalari ishlashiga ta'sir qilishi mumkin.
+Sayt foydalanuvchi tajribasini yaxshilash va statistik tahlil uchun cookie-fayllardan foydalanishi mumkin. Jonli chat oynasi (tawk.to) suhbatni saqlab qolish uchun o'z cookie-fayllaridan foydalanadi. Foydalanuvchi brauzer sozlamalari orqali cookie-fayllarni istalgan vaqtda o'chirishi yoki bloklashi mumkin, biroq bu saytning ba'zi funksiyalari ishlashiga ta'sir qilishi mumkin.
 
 ### 7. ALOQA MA'LUMOTLARI
 
@@ -114,6 +115,7 @@ Data controller: **Khayrullayev Azim Sodiqovich**, Individual Entrepreneur (trad
 - IP address;
 - Browser and device type;
 - Date/time of website visits and pages viewed (for statistical/analytical purposes, e.g., via Google Analytics).
+- Messages sent through the website's live chat (provided by tawk.to), and any name, email or phone number voluntarily left in the chat.
 
 ### 2. PURPOSES OF DATA USE
 
@@ -153,7 +155,7 @@ Such requests may be submitted via the contact details listed in Section 7 of th
 
 ### 6. COOKIES
 
-The Website may use cookies to improve user experience and conduct statistical analysis. Users may delete or block cookies at any time through their browser settings, although this may affect certain website functions.
+The Website may use cookies to improve user experience and conduct statistical analysis. The live chat widget (tawk.to) uses its own cookies to keep the conversation going between pages. Users may delete or block cookies at any time through their browser settings, although this may affect certain website functions.
 
 ### 7. CONTACT INFORMATION
 

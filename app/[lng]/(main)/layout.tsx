@@ -1,5 +1,6 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { TawkChat } from "@/components/shared/TawkChat";
 
 export default async function MainLayout({
   children,
@@ -44,6 +45,8 @@ export default async function MainLayout({
         <main>{children}</main>
         <Footer lng={lng} />
       </div>
+
+      <TawkChat />
     </>
   );
 }
