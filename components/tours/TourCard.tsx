@@ -38,22 +38,23 @@ export function TourCard({ tour, viewLabel }: { tour: Tour; viewLabel: string })
                         src={imageUrl}
                         alt={title}
                         loading="lazy"
-                        className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        className="h-full w-full object-cover group-hover:scale-[1.08] transition-transform duration-1000 ease-out"
                     />
                 ) : (
                     <TourImagePlaceholder className="h-full w-full" />
                 )}
-                <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/0 to-black/0" />
+                <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/0 to-black/0 transition-opacity duration-500 group-hover:opacity-80" />
+                <span className="card-shine" aria-hidden="true" />
 
                 {countryName && (
-                    <div className="absolute top-3 left-3 flex items-center gap-1 rounded-full bg-black/40 backdrop-blur-md px-3 py-1 text-xs font-medium text-white">
+                    <div className="absolute top-3 left-3 flex items-center gap-1 rounded-full bg-black/40 backdrop-blur-md px-3 py-1 text-xs font-medium text-white transition-all duration-300 group-hover:bg-primary/80 group-hover:translate-x-0.5">
                         <MapPin className="h-3 w-3" />
                         {countryName}
                     </div>
                 )}
 
                 {days > 0 && (
-                    <div className="absolute bottom-3 left-3 flex items-center gap-1.5 text-xs font-semibold text-white">
+                    <div className="absolute bottom-3 left-3 flex items-center gap-1.5 text-xs font-semibold text-white transition-transform duration-300 group-hover:-translate-y-0.5">
                         <Clock className="h-3.5 w-3.5" />
                         {days} {t("days_short")}
                     </div>

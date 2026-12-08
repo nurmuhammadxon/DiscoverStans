@@ -1,4 +1,6 @@
 export const siteConfig = {
+    siteUrl: "https://discover-stans.uz",
+
     logo: {
         src: "/images/logo.png",
         alt: "DiscoverStans",
@@ -28,6 +30,8 @@ export const siteConfig = {
     contact: {
         email: "discoverstans.uz@gmail.com",
         phone: "+998 99 343 40 94",
+        // WhatsApp raqami (faqat raqamlar, wa.me havolasi uchun)
+        whatsapp: "998993434094",
         phoneSecondary: "+998 94 873 16 11",
         address: {
             uz: "Samarqand, O'zbekiston",
@@ -42,7 +46,7 @@ export const siteConfig = {
         telegram: "https://t.me/discoverstans",
         youtube: "",
         tiktok: "",
-        whatsapp: "",
+        whatsapp: "https://wa.me/998993434094",
     },
 };
 
