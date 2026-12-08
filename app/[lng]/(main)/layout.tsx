@@ -1,6 +1,7 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { TawkChat } from "@/components/shared/TawkChat";
+import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
 
 export default async function MainLayout({
   children,
@@ -46,6 +47,7 @@ export default async function MainLayout({
         <Footer lng={lng} />
       </div>
 
+      <WhatsAppButton />
       <TawkChat />
     </>
   );
