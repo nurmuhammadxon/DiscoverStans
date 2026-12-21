@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getT } from "next-i18next/server";
 import { MapPin, Clock, ShieldCheck, UserRound, Activity, Check } from "lucide-react";
 import { getTourBySlug, getTours } from "@/lib/api";
-import { localizedText, localizedList, localeAlternates } from "@/lib/utils";
+import { localizedText, localizedList, localeAlternates, localePath } from "@/lib/utils";
 import type { Metadata } from "next";
 import { getMediaUrl } from "@/lib/media";
 import { getUsdRate } from "@/lib/currency";
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         openGraph: {
             title,
             description,
-            url: `/tours/${slug}`,
+            url: localePath(lng, `/tours/${slug}`),
             type: "website",
             images: [{ url: image, width: 1200, height: 630, alt: title }],
         },

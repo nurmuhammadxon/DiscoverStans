@@ -2,7 +2,7 @@ import { getT } from "next-i18next/server";
 import { MapPin, Phone, Mail, Smartphone } from "lucide-react";
 import { GetInTouchSection } from "@/components/sections/GetInTouchSection";
 import { siteConfig, getLocalizedSiteField } from "@/lib/site-config";
-import { metaT, localeAlternates } from "@/lib/utils";
+import { metaT, localeAlternates, localePath } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Reveal } from "@/components/shared/reveal";
 
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         openGraph: {
             title,
             description,
-            url: "/contact",
+            url: localePath(lng, "/contact"),
             images: [{ url: "/images/contact_image.png", width: 1200, height: 630, alt: title }],
         },
     };

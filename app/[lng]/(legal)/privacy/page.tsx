@@ -3,6 +3,7 @@ import { LegalDocument } from "@/components/legal/LegalDocument";
 import { OperatorCertificate } from "@/components/legal/OperatorCertificate";
 import { privacyContent } from "@/lib/legal/privacy";
 import type { Metadata } from "next";
+import { localeAlternates, localePath } from "@/lib/utils";
 
 interface Props {
     params: Promise<{ lng: string }>;
@@ -22,8 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
         title,
         description,
-        alternates: { canonical: "/privacy" },
-        openGraph: { title, description, url: "/privacy" },
+        alternates: localeAlternates(lng, "/privacy"),
+        openGraph: { title, description, url: localePath(lng, "/privacy") },
     };
 }
 

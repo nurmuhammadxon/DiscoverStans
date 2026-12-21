@@ -2,6 +2,7 @@ import { getT } from "next-i18next/server";
 import { LegalDocument } from "@/components/legal/LegalDocument";
 import { offerContent } from "@/lib/legal/offer";
 import type { Metadata } from "next";
+import { localeAlternates, localePath } from "@/lib/utils";
 
 interface Props {
     params: Promise<{ lng: string }>;
@@ -21,8 +22,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
         title,
         description,
-        alternates: { canonical: "/oferta" },
-        openGraph: { title, description, url: "/oferta" },
+        alternates: localeAlternates(lng, "/oferta"),
+        openGraph: { title, description, url: localePath(lng, "/oferta") },
     };
 }
 
