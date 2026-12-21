@@ -45,8 +45,12 @@ export function metaT(
  * SEO: sahifaning har bir tildagi manzili (canonical + hreflang).
  * Ingliz tili — prefiksisiz (/tours), qolganlari — /uz/tours, /ru/tours.
  */
+export function localePath(lng: string, path: string) {
+  return lng === "en" ? path : path === "/" ? `/${lng}` : `/${lng}${path}`;
+}
+
 export function localeAlternates(lng: string, path: string) {
-  const href = (l: string) => (l === "en" ? path : path === "/" ? `/${l}` : `/${l}${path}`);
+  const href = (l: string) => localePath(l, path);
   return {
     canonical: href(lng),
     languages: {

@@ -3,7 +3,7 @@ import { MapPin } from "lucide-react";
 import { ServiceCard } from "@/components/services/ServiceCard";
 import { GetInTouchSection } from "@/components/sections/GetInTouchSection";
 import { SERVICE_KEYS } from "@/lib/data/services";
-import { metaT, localeAlternates } from "@/lib/utils";
+import { metaT, localeAlternates, localePath } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Reveal } from "@/components/shared/reveal";
 
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         openGraph: {
             title,
             description,
-            url: "/services",
+            url: localePath(lng, "/services"),
             images: [{ url: "/images/service_image.png", width: 1200, height: 630, alt: title }],
         },
     };
