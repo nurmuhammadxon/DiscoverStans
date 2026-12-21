@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE_URL = "https://discover-stans.uz";
+const BASE_URL = "https://www.discover-stans.uz";
 const PRIVATE_PATHS = ["/admin", "/profile", "/login"];
 const LOCALE_PREFIXES = ["", "/uz", "/ru", "/de", "/ja"];
 

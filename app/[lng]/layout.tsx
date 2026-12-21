@@ -34,7 +34,7 @@ const geistMono = Geist_Mono({
 
 initServerI18next(i18nConfig);
 
-const SITE_URL = "https://discover-stans.uz";
+const SITE_URL = "https://www.discover-stans.uz";
 
 // Google va ijtimoiy tarmoqlarda chiqadigan sarlavha/izoh — har bir til uchun alohida.
 // Asosiy til ingliz (URL prefiksisiz), /uz va /ru — o'z tillarida.

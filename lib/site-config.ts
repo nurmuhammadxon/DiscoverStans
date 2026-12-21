@@ -1,5 +1,5 @@
 export const siteConfig = {
-    siteUrl: "https://discover-stans.uz",
+    siteUrl: "https://www.discover-stans.uz",
 
     logo: {
         src: "/images/logo.png",

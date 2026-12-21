@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllTours } from "@/lib/api";
 
-const BASE_URL = "https://discover-stans.uz";
+const BASE_URL = "https://www.discover-stans.uz";
 const STATIC_PATHS = ["", "/tours", "/about", "/services", "/contact"];
 const LOCALES = ["en", "uz", "ru", "de", "ja"];
 const TOURS_TIMEOUT_MS = 8000;
