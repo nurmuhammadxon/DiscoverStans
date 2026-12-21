@@ -141,7 +141,6 @@ export function LegalDocument({ title, content, ruFallbackNotice }: LegalDocumen
                     <article
                         className="order-1 md:order-2 flex-1 prose prose-neutral max-w-none
                             prose-headings:text-primary prose-headings:font-bold
-                            prose-h1:hidden
                             prose-a:text-accent prose-a:no-underline hover:prose-a:underline
                             prose-strong:text-foreground
                             prose-li:marker:text-primary/50"
@@ -149,6 +148,8 @@ export function LegalDocument({ title, content, ruFallbackNotice }: LegalDocumen
                         <ReactMarkdown
                             remarkPlugins={[remarkGfm]}
                             components={{
+                                // Sahifa sarlavhasi yuqorida <h1> sifatida chiqadi — matndagi "# ..." ikkinchi H1 bo'lmasin
+                                h1: () => null,
                                 h3: ({ children, ...props }) => {
                                     const text = Array.isArray(children)
                                         ? children.join("")

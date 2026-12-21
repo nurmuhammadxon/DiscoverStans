@@ -56,7 +56,7 @@ export function TourCard({ tour, viewLabel }: { tour: Tour; viewLabel: string })
                 {days > 0 && (
                     <div className="absolute bottom-3 left-3 flex items-center gap-1.5 text-xs font-semibold text-white transition-transform duration-300 group-hover:-translate-y-0.5">
                         <Clock className="h-3.5 w-3.5" />
-                        {days} {t("days_short")}
+                        {t("days_count", { count: days })}
                     </div>
                 )}
             </div>

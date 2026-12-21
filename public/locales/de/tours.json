@@ -9,6 +9,8 @@
     "no_results": "Nichts gefunden – versuchen Sie einen anderen Filter",
     "view_tour": "Details ansehen",
     "days_short": "Tage",
+    "days_count_one": "{{count}} Tag",
+    "days_count_other": "{{count}} Tage",
     "about_tour": "Über die Tour",
     "itinerary_title": "Reiseverlauf",
     "route_title": "Route",

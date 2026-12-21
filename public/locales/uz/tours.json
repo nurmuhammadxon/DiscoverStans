@@ -9,6 +9,8 @@
     "no_results": "Hech narsa topilmadi, boshqa filtr sinab ko'ring",
     "view_tour": "Batafsil",
     "days_short": "kunlik",
+    "days_count_one": "{{count}} kunlik",
+    "days_count_other": "{{count}} kunlik",
     "about_tour": "Tur haqida",
     "itinerary_title": "Kunlik dastur",
     "route_title": "Marshrut",
