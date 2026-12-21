@@ -151,6 +151,9 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL(SITE_URL),
+    verification: {
+      google: "1yHkCBPNeQnOepvEHy6om8vBKdq4G5gqw3cFqXU911c",
+    },
     title: {
       default: seo.title,
       template: "%s | DiscoverStans",
