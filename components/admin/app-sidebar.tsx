@@ -14,7 +14,8 @@ import {
     Globe,
     MapPinned,
     MessageSquare,
-    Settings
+    Settings,
+    TicketPercent
 } from "lucide-react";
 import {
     Sidebar,
@@ -57,6 +58,7 @@ export function AppSidebar() {
         { title: t("sidebar.geography"), url: `${prefix}/admin/geography`, icon: MapPinned },
         { title: t("sidebar.tours"), url: `${prefix}/admin/tours`, icon: Compass },
         { title: t("sidebar.bookings"), url: `${prefix}/admin/bookings`, icon: ClipboardList },
+        { title: t("sidebar.promo_codes"), url: `${prefix}/admin/promo-codes`, icon: TicketPercent },
         { title: t("sidebar.messages"), url: `${prefix}/admin/messages`, icon: MessageSquare },
         { title: t("sidebar.reviews"), url: `${prefix}/admin/reviews`, icon: Star },
         { title: t("sidebar.users"), url: `${prefix}/admin/users`, icon: Users },

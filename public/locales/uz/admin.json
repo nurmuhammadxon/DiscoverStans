@@ -8,7 +8,8 @@
         "users": "Foydalanuvchilar",
         "logout": "Chiqish",
         "messages": "Xabarlar",
-        "settings": "Sozlamalar"
+        "settings": "Sozlamalar",
+        "promo_codes": "Promo-kodlar"
     },
     "guard": {
         "checking": "Tekshirilmoqda...",
@@ -62,7 +63,14 @@
         "status_update_error": "Holatni yangilab bo'lmadi",
         "load_error": "Buyurtmalarni yuklab bo'lmadi",
         "auto_complete_success": "Muddati o'tgan buyurtmalar yakunlandi",
-        "auto_complete_error": "Amalni bajarib bo'lmadi"
+        "auto_complete_error": "Amalni bajarib bo'lmadi",
+        "col_partner": "Ref / promo",
+        "filter_ref": "Ref",
+        "filter_promo": "Promo-kod",
+        "filter_any": "Barchasi",
+        "filter_none": "— yo'q —",
+        "filtered_summary": "{{count}} ta buyurtma, jami {{sum}}",
+        "discount_short": "chegirma"
     },
     "reviews": {
         "title": "Sharhlar",
@@ -283,5 +291,25 @@
             "delete_success": "O'chirildi",
             "delete_error": "O'chirishda xatolik yuz berdi"
         }
+    },
+    "promo_codes": {
+        "title": "Promo-kodlar",
+        "subtitle": "Hamkor kodlari: bron paytida chegirma beriladi va kod bron bilan birga saqlanadi.",
+        "code": "Kod",
+        "discount": "Chegirma, %",
+        "partner": "Hamkor / ref",
+        "active": "Faol",
+        "created": "Yaratilgan",
+        "add": "Qo'shish",
+        "adding": "Qo'shilmoqda...",
+        "code_hint": "Lotin harflari, raqamlar, - va _ (3–40 belgi)",
+        "created_ok": "Promo-kod yaratildi",
+        "updated_ok": "Promo-kod yangilandi",
+        "deleted_ok": "Promo-kod o'chirildi",
+        "delete": "O'chirish",
+        "delete_confirm": "{{code}} promo-kodini o'chirasizmi? Avvalgi bronlarda u saqlanib qoladi.",
+        "empty": "Hali promo-kod yo'q",
+        "load_error": "Promo-kodlarni yuklab bo'lmadi",
+        "link_hint": "Hamkor havolasi: {{url}}"
     }
 }

@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Users, Calendar, Loader2 } from "lucide-react";
+import { Users, Calendar, Loader2, Tag, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { createBooking } from "@/lib/api";
+import { createBooking, validatePromoCode } from "@/lib/api";
+import { getRefCode } from "@/lib/ref";
+import { trackEvent } from "@/lib/analytics";
 import { showSuccess, showError } from "@/lib/toast";
 import { formatSom } from "@/lib/currency";
 
@@ -27,6 +29,11 @@ interface BookingCardProps {
         phone: string;
         success: string;
         som_currency: string;
+        promo_code: string;
+        promo_apply: string;
+        promo_applied: string;
+        promo_invalid: string;
+        discount: string;
     };
     pricingOptionId?: string;
 }
@@ -39,15 +46,48 @@ export function BookingCard({ tourId, price, currency, usdRate, labels }: Bookin
     const [email, setEmail] = useState("");
     const [phone, setPhone] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [promoInput, setPromoInput] = useState("");
+    const [promo, setPromo] = useState<{ code: string; percent: number } | null>(null);
+    const [promoError, setPromoError] = useState<string | null>(null);
+    const [isCheckingPromo, setIsCheckingPromo] = useState(false);
 
     const unitPrice = Number(price);
-    const total = unitPrice * adults + unitPrice * 0.5 * children;
+    const subtotal = unitPrice * adults + unitPrice * 0.5 * children;
+    // Faqat ko'rsatish uchun - haqiqiy chegirmani backend bazadagi foiz bo'yicha hisoblaydi
+    const discount = promo ? Math.round(subtotal * promo.percent) / 100 : 0;
+    const total = subtotal - discount;
+
+    async function handleApplyPromo() {
+        const code = promoInput.trim();
+        if (!code) return;
+        setIsCheckingPromo(true);
+        setPromoError(null);
+        try {
+            const res = await validatePromoCode(code);
+            setPromo({ code: res.code, percent: Number(res.discount_percent) });
+            setPromoInput(res.code);
+        } catch {
+            setPromo(null);
+            setPromoError(labels.promo_invalid);
+        } finally {
+            setIsCheckingPromo(false);
+        }
+    }
+
+    function clearPromo() {
+        setPromo(null);
+        setPromoInput("");
+        setPromoError(null);
+    }
 
     async function handleBook(e: React.FormEvent) {
         e.preventDefault();
         setIsSubmitting(true);
+        const refCode = getRefCode();
+        // "Qo'llash" bosilmagan bo'lsa ham kiritilgan kod yuboriladi - backend uni tekshiradi
+        const promoCode = promo?.code ?? (promoInput.trim().toUpperCase() || undefined);
         try {
-            await createBooking({
+            const booking = await createBooking({
                 tour_id: tourId,
                 full_name: fullName,
                 email,
@@ -55,8 +95,19 @@ export function BookingCard({ tourId, price, currency, usdRate, labels }: Bookin
                 tour_date: date,
                 num_adults: adults,
                 num_children: children,
+                ...(refCode ? { ref_code: refCode } : {}),
+                ...(promoCode ? { promo_code: promoCode } : {}),
+            });
+            trackEvent("booking_submitted", {
+                booking_number: booking.booking_number,
+                tour_id: tourId,
+                value: Number(booking.total_price),
+                currency: booking.currency,
+                ref_code: booking.ref_code ?? undefined,
+                promo_code: booking.promo_code ?? undefined,
             });
             showSuccess(labels.success);
+            clearPromo();
             setFullName("");
             setEmail("");
             setPhone("");
@@ -139,6 +190,59 @@ export function BookingCard({ tourId, price, currency, usdRate, labels }: Bookin
                         />
                     </div>
                 </div>
+
+                <div>
+                    <label className="text-xs text-muted-foreground flex items-center gap-1 mb-1.5">
+                        <Tag className="h-3.5 w-3.5" />
+                        {labels.promo_code}
+                    </label>
+                    {promo ? (
+                        <div className="flex items-center justify-between rounded-md border border-border bg-muted/40 px-3 h-9 text-sm">
+                            <span className="font-medium">{promo.code}</span>
+                            <span className="flex items-center gap-2 text-muted-foreground">
+                                {labels.promo_applied.replace("{{percent}}", String(promo.percent))}
+                                <button type="button" onClick={clearPromo} aria-label="×">
+                                    <X className="h-3.5 w-3.5" />
+                                </button>
+                            </span>
+                        </div>
+                    ) : (
+                        <div className="flex gap-2">
+                            <Input
+                                value={promoInput}
+                                onChange={(e) => {
+                                    setPromoInput(e.target.value);
+                                    setPromoError(null);
+                                }}
+                                onKeyDown={(e) => {
+                                    if (e.key === "Enter") {
+                                        e.preventDefault();
+                                        handleApplyPromo();
+                                    }
+                                }}
+                                maxLength={40}
+                                autoCapitalize="characters"
+                                aria-invalid={!!promoError}
+                            />
+                            <Button
+                                type="button"
+                                variant="outline"
+                                onClick={handleApplyPromo}
+                                disabled={isCheckingPromo || !promoInput.trim()}
+                            >
+                                {isCheckingPromo ? <Loader2 className="h-4 w-4 animate-spin" /> : labels.promo_apply}
+                            </Button>
+                        </div>
+                    )}
+                    {promoError && <p className="text-xs text-destructive mt-1">{promoError}</p>}
+                </div>
+
+                {promo && discount > 0 && (
+                    <div className="flex items-center justify-between text-sm">
+                        <span className="text-muted-foreground">{labels.discount}</span>
+                        <span className="text-primary">−${discount.toFixed(0)}</span>
+                    </div>
+                )}
 
                 <div className="flex items-center justify-between text-sm pt-2 border-t border-border">
                     <span className="text-muted-foreground">{labels.total}</span>

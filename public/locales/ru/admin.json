@@ -8,7 +8,8 @@
         "users": "Пользователи",
         "logout": "Выйти",
         "messages": "Сообщения",
-        "settings": "Настройки"
+        "settings": "Настройки",
+        "promo_codes": "Промокоды"
     },
     "guard": {
         "checking": "Проверка...",
@@ -62,7 +63,14 @@
         "status_update_error": "Не удалось обновить статус",
         "load_error": "Не удалось загрузить заказы",
         "auto_complete_success": "Просроченные заказы завершены",
-        "auto_complete_error": "Не удалось выполнить действие"
+        "auto_complete_error": "Не удалось выполнить действие",
+        "col_partner": "Ref / промо",
+        "filter_ref": "Ref",
+        "filter_promo": "Промокод",
+        "filter_any": "Все",
+        "filter_none": "— нет —",
+        "filtered_summary": "{{count}} заказов, сумма {{sum}}",
+        "discount_short": "скидка"
     },
     "reviews": {
         "title": "Отзывы",
@@ -283,5 +291,25 @@
             "delete_success": "Удалено",
             "delete_error": "Ошибка при удалении"
         }
+    },
+    "promo_codes": {
+        "title": "Промокоды",
+        "subtitle": "Коды партнёров: скидка применяется при бронировании, код сохраняется в заказе.",
+        "code": "Код",
+        "discount": "Скидка, %",
+        "partner": "Партнёр / ref",
+        "active": "Активен",
+        "created": "Создан",
+        "add": "Добавить",
+        "adding": "Добавление...",
+        "code_hint": "Латинские буквы, цифры, - и _ (3–40 символов)",
+        "created_ok": "Промокод создан",
+        "updated_ok": "Промокод обновлён",
+        "deleted_ok": "Промокод удалён",
+        "delete": "Удалить",
+        "delete_confirm": "Удалить промокод {{code}}? В прошлых заказах он сохранится.",
+        "empty": "Промокодов пока нет",
+        "load_error": "Не удалось загрузить промокоды",
+        "link_hint": "Ссылка партнёра: {{url}}"
     }
 }
