@@ -325,6 +325,11 @@ export default async function TourDetailPage({ params }: Props) {
                                     phone: t("phone"),
                                     success: t("booking_success"),
                                     som_currency: t("som_currency"),
+                                    promo_code: t("promo_code"),
+                                    promo_apply: t("promo_apply"),
+                                    promo_applied: t("promo_applied", { percent: "{{percent}}" }),
+                                    promo_invalid: t("promo_invalid"),
+                                    discount: t("discount"),
                                 }}
                             />
                         </div>

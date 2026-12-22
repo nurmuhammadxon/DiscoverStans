@@ -30,6 +30,11 @@ interface TourBookingPanelProps {
         phone: string;
         success: string;
         som_currency: string;
+        promo_code: string;
+        promo_apply: string;
+        promo_applied: string;
+        promo_invalid: string;
+        discount: string;
     };
 }
 

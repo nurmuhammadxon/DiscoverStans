@@ -2,7 +2,7 @@ import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 import Cookies from "js-cookie";
 import type {
     User, LoginPayload, RegisterPayload, AuthTokens,
-    Tour, Country, Destination, Booking, Review, PaginatedResponse,
+    Tour, Country, Destination, Booking, Review, PaginatedResponse, PromoCode,
     AdminTourDetail, TourPayload,
     LocalizedText,
     SiteStats,
@@ -233,6 +233,8 @@ export interface CreateBookingPayload {
     num_adults: number;
     num_children: number;
     notes?: string;
+    ref_code?: string;
+    promo_code?: string;
 }
 
 export const createBooking = (payload: CreateBookingPayload) =>
@@ -305,6 +307,29 @@ export const deleteTour = (tourId: string) =>
     api.delete<unknown, void>(`/tours/${tourId}`);
 
 export const getAllBookings = () => api.get<unknown, Booking[]>("/bookings");
+
+// ===== Promo-kodlar =====
+export const validatePromoCode = (code: string) =>
+    api.get<unknown, Pick<PromoCode, "code" | "discount_percent">>(
+        `/promo-codes/validate/${encodeURIComponent(code.trim())}`
+    );
+
+export interface PromoCodePayload {
+    code?: string;
+    discount_percent?: number;
+    partner?: string | null;
+    is_active?: boolean;
+}
+
+export const getPromoCodes = () => api.get<unknown, PromoCode[]>("/promo-codes");
+
+export const createPromoCode = (payload: PromoCodePayload) =>
+    api.post<unknown, PromoCode>("/promo-codes", payload);
+
+export const updatePromoCode = (id: string, payload: Omit<PromoCodePayload, "code">) =>
+    api.patch<unknown, PromoCode>(`/promo-codes/${id}`, payload);
+
+export const deletePromoCode = (id: string) => api.delete<unknown, void>(`/promo-codes/${id}`);
 
 export const updateBookingStatus = (bookingId: string, status: Booking["status"]) =>
     api.patch<unknown, Booking>(`/bookings/${bookingId}/status`, { status });

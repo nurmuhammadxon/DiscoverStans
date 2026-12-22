@@ -8,7 +8,8 @@
         "users": "Users",
         "logout": "Log out",
         "messages": "Messages",
-        "settings": "Settings"
+        "settings": "Settings",
+        "promo_codes": "Promo codes"
     },
     "guard": {
         "checking": "Checking...",
@@ -62,7 +63,14 @@
         "status_update_error": "Couldn't update the status",
         "load_error": "Couldn't load bookings",
         "auto_complete_success": "Overdue bookings have been completed",
-        "auto_complete_error": "Couldn't complete the action"
+        "auto_complete_error": "Couldn't complete the action",
+        "col_partner": "Ref / promo",
+        "filter_ref": "Ref",
+        "filter_promo": "Promo code",
+        "filter_any": "All",
+        "filter_none": "— none —",
+        "filtered_summary": "{{count}} bookings, total {{sum}}",
+        "discount_short": "discount"
     },
     "reviews": {
         "title": "Reviews",
@@ -283,5 +291,25 @@
             "delete_success": "Deleted",
             "delete_error": "Failed to delete"
         }
+    },
+    "promo_codes": {
+        "title": "Promo codes",
+        "subtitle": "Partner codes: the discount is applied on booking and the code is saved with the booking.",
+        "code": "Code",
+        "discount": "Discount, %",
+        "partner": "Partner / ref",
+        "active": "Active",
+        "created": "Created",
+        "add": "Add",
+        "adding": "Adding...",
+        "code_hint": "Latin letters, digits, - and _ (3–40 characters)",
+        "created_ok": "Promo code created",
+        "updated_ok": "Promo code updated",
+        "deleted_ok": "Promo code deleted",
+        "delete": "Delete",
+        "delete_confirm": "Delete promo code {{code}}? Past bookings keep it.",
+        "empty": "No promo codes yet",
+        "load_error": "Failed to load promo codes",
+        "link_hint": "Partner link: {{url}}"
     }
 }

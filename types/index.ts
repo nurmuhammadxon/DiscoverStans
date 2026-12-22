@@ -184,8 +184,21 @@ export interface Booking {
     currency: string;
     status: "pending" | "confirmed" | "completed" | "cancelled";
     notes?: string | null;
+    ref_code?: string | null;
+    promo_code?: string | null;
+    discount_percent?: string | null;
+    discount_amount?: string | null;
     created_at: string;
     can_review: boolean;
+}
+
+export interface PromoCode {
+    id: string;
+    code: string;
+    discount_percent: string;
+    partner?: string | null;
+    is_active: boolean;
+    created_at: string;
 }
 
 export interface Review {

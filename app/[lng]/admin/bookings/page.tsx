@@ -43,6 +43,9 @@ export default function AdminBookingsPage() {
     const [loadError, setLoadError] = useState<string | null>(null);
     const [updatingId, setUpdatingId] = useState<string | null>(null);
     const [statusFilter, setStatusFilter] = useState<string>("all");
+    // "" = barchasi, NONE = ref/promo'siz bronlar
+    const [refFilter, setRefFilter] = useState("");
+    const [promoFilter, setPromoFilter] = useState("");
     const [isAutoCompleting, setIsAutoCompleting] = useState(false);
 
     async function load() {
@@ -62,10 +65,29 @@ export default function AdminBookingsPage() {
         load();
     }, []);
 
+    const refOptions = useMemo(() => uniqueValues(bookings.map((b) => b.ref_code)), [bookings]);
+    const promoOptions = useMemo(() => uniqueValues(bookings.map((b) => b.promo_code)), [bookings]);
+
     const filtered = useMemo(
-        () => (statusFilter === "all" ? bookings : bookings.filter((b) => b.status === statusFilter)),
-        [bookings, statusFilter]
+        () =>
+            bookings.filter(
+                (b) =>
+                    (statusFilter === "all" || b.status === statusFilter) &&
+                    matchesFilter(b.ref_code, refFilter) &&
+                    matchesFilter(b.promo_code, promoFilter)
+            ),
+        [bookings, statusFilter, refFilter, promoFilter]
     );
+
+    // Hamkor komissiyasini hisoblash uchun: filtrlangan bronlar soni va summasi (valyuta bo'yicha)
+    const filteredSummary = useMemo(() => {
+        const sums = new Map<string, number>();
+        for (const b of filtered) {
+            const cur = b.currency || "USD";
+            sums.set(cur, (sums.get(cur) ?? 0) + Number(b.total_price || 0));
+        }
+        return Array.from(sums, ([cur, sum]) => `${sum.toLocaleString("en-US", { maximumFractionDigits: 2 })} ${cur}`).join(" + ") || "0";
+    }, [filtered]);
 
     async function handleStatusChange(booking: Booking, status: Booking["status"]) {
         setUpdatingId(booking.id);
@@ -137,6 +159,30 @@ export default function AdminBookingsPage() {
                 ))}
             </div>
 
+            <div className="flex items-end gap-3 flex-wrap">
+                <PartnerFilter
+                    label={t("bookings.filter_ref")}
+                    value={refFilter}
+                    options={refOptions}
+                    onChange={setRefFilter}
+                    anyLabel={t("bookings.filter_any")}
+                    noneLabel={t("bookings.filter_none")}
+                />
+                <PartnerFilter
+                    label={t("bookings.filter_promo")}
+                    value={promoFilter}
+                    options={promoOptions}
+                    onChange={setPromoFilter}
+                    anyLabel={t("bookings.filter_any")}
+                    noneLabel={t("bookings.filter_none")}
+                />
+                {(refFilter || promoFilter) && (
+                    <p className="text-sm text-muted-foreground pb-1.5">
+                        {t("bookings.filtered_summary", { count: filtered.length, sum: filteredSummary })}
+                    </p>
+                )}
+            </div>
+
             {isLoading ? (
                 <div className="flex justify-center py-16">
                     <Loading className="h-8 w-8 text-muted-foreground" />
@@ -153,6 +199,8 @@ export default function AdminBookingsPage() {
                                 <TableHead>{t("bookings.col_date")}</TableHead>
                                 <TableHead>{t("bookings.col_people")}</TableHead>
                                 <TableHead>{t("bookings.col_price")}</TableHead>
+                                <TableHead>{t("bookings.col_partner")}</TableHead>
+                                <TableHead />
                                 <TableHead>{t("bookings.col_status")}</TableHead>
                             </TableRow>
                         </TableHeader>
@@ -184,6 +232,20 @@ export default function AdminBookingsPage() {
                                     </TableCell>
                                     <TableCell>
                                         {booking.total_price} {booking.currency ?? ""}
+                                        {booking.discount_amount && Number(booking.discount_amount) > 0 && (
+                                            <span className="block text-[0.7rem] text-muted-foreground">
+                                                −{booking.discount_amount} {t("bookings.discount_short")} ({Number(booking.discount_percent)}%)
+                                            </span>
+                                        )}
+                                    </TableCell>
+                                    <TableCell>
+                                        <div className="flex flex-col gap-1 items-start">
+                                            {booking.ref_code && <Badge variant="outline">ref: {booking.ref_code}</Badge>}
+                                            {booking.promo_code && <Badge variant="secondary">{booking.promo_code}</Badge>}
+                                            {!booking.ref_code && !booking.promo_code && (
+                                                <span className="text-muted-foreground">—</span>
+                                            )}
+                                        </div>
                                     </TableCell>
                                     <TableCell className="max-w-45">
                                         <BookingNoteCell notes={booking.notes} />
@@ -213,7 +275,7 @@ export default function AdminBookingsPage() {
                             ))}
                             {filtered.length === 0 && (
                                 <TableRow>
-                                    <TableCell colSpan={6} className="text-center text-muted-foreground py-8">
+                                    <TableCell colSpan={8} className="text-center text-muted-foreground py-8">
                                         {t("bookings.not_found")}
                                     </TableCell>
                                 </TableRow>
@@ -223,5 +285,52 @@ export default function AdminBookingsPage() {
                 </div>
             )}
         </div>
+    );
+}
+
+const NONE = "__none__";
+
+function uniqueValues(values: (string | null | undefined)[]): string[] {
+    return Array.from(new Set(values.filter((v): v is string => !!v))).sort();
+}
+
+function matchesFilter(value: string | null | undefined, filter: string): boolean {
+    if (!filter) return true;
+    if (filter === NONE) return !value;
+    return value === filter;
+}
+
+function PartnerFilter({
+    label,
+    value,
+    options,
+    onChange,
+    anyLabel,
+    noneLabel,
+}: {
+    label: string;
+    value: string;
+    options: string[];
+    onChange: (value: string) => void;
+    anyLabel: string;
+    noneLabel: string;
+}) {
+    return (
+        <label className="flex flex-col gap-1 text-xs text-muted-foreground">
+            {label}
+            <select
+                className="h-8 min-w-40 text-sm rounded-md border border-input bg-input/20 px-2 outline-none text-foreground"
+                value={value}
+                onChange={(e) => onChange(e.target.value)}
+            >
+                <option value="">{anyLabel}</option>
+                <option value={NONE}>{noneLabel}</option>
+                {options.map((o) => (
+                    <option key={o} value={o}>
+                        {o}
+                    </option>
+                ))}
+            </select>
+        </label>
     );
 }
