@@ -9,6 +9,7 @@
     "no_results": "見つかりませんでした。別の条件でお試しください",
     "view_tour": "詳細を見る",
     "days_short": "日間",
+    "days_count_other": "{{count}}日間",
     "about_tour": "ツアーについて",
     "itinerary_title": "旅程",
     "route_title": "ルート",
