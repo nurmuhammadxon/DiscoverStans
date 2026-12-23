@@ -93,11 +93,9 @@ export function Header() {
       {winter && <WinterGarland />}
       <nav className="mx-auto max-w-7xl px-4 flex items-center justify-between h-16 md:h-20">
         <Link href={withLocale("/")} className="flex items-center gap-2 shrink-0">
-          <SiteLogo
-            textClassName={`text-xl md:text-2xl font-bold tracking-tight transition-colors ${isTransparent ? "text-white" : "text-primary"
-              }`}
-            highlightClassName="text-accent"
-          />
+          {/* Ikkala variant ham yuklanadi - fon o'zgarganda logo "miltillamaydi" */}
+          <SiteLogo variant="light" priority imgClassName={cn("h-10 md:h-12 drop-shadow-[0_1px_6px_rgb(0_0_0/0.45)]", !isTransparent && "hidden")} />
+          <SiteLogo variant="dark" priority imgClassName={cn("h-10 md:h-12", isTransparent && "hidden")} />
         </Link>
         <ul className="hidden md:flex items-center gap-1 lg:gap-2">
           {NAV_LINKS.map((link) => {

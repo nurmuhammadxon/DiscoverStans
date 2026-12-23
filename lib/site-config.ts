@@ -2,9 +2,17 @@ export const siteConfig = {
     siteUrl: "https://www.discover-stans.uz",
 
     logo: {
-        src: "/images/logo.png",
+        // Yorug' fonda (to'q yozuv) / to'q fonda (oq yozuv) ishlatiladigan logolar
+        src: "/images/logo-dark.png",
+        srcLight: "/images/logo-light.png",
+        // Mamlakatlar ro'yxati bilan to'liq logo (futer uchun, to'q fonda)
+        srcFullLight: "/images/logo-full-light.png",
+        // Kvadrat belgi (admin panel, favicon)
+        icon: "/icon.png",
+        width: 822,
+        height: 410,
         alt: "DiscoverStans",
-        useImage: false,
+        useImage: true,
         name: "Discover",
         nameHighlight: "Stans",
         initials: "DS",

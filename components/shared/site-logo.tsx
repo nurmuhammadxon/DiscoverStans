@@ -1,11 +1,17 @@
 import Image from "next/image";
 import { siteConfig } from "@/lib/site-config";
+import { cn } from "@/lib/utils";
 
 interface SiteLogoProps {
     imgClassName?: string;
     textClassName?: string;
     highlightClassName?: string;
     fallback?: React.ReactNode;
+    /** "dark" — yorug' fon uchun (to'q yozuv), "light" — to'q fon uchun (oq yozuv) */
+    variant?: "dark" | "light";
+    /** Mamlakatlar ro'yxati bilan to'liq logo (faqat "light") */
+    full?: boolean;
+    priority?: boolean;
 }
 
 function SiteLogo({
@@ -13,16 +19,23 @@ function SiteLogo({
     textClassName = "text-xl font-bold tracking-tight",
     highlightClassName = "text-accent",
     fallback,
+    variant = "dark",
+    full = false,
+    priority = false,
 }: SiteLogoProps = {}) {
-    if (siteConfig.logo.useImage) {
+    const logo = siteConfig.logo;
+
+    if (logo.useImage) {
+        const src = full ? logo.srcFullLight : variant === "light" ? logo.srcLight : logo.src;
+        const height = full ? 542 : logo.height;
         return (
             <Image
-                src={siteConfig.logo.src}
-                alt={siteConfig.logo.alt}
-                width={140}
-                height={40}
-                priority
-                className={imgClassName}
+                src={src}
+                alt={logo.alt}
+                width={logo.width}
+                height={height}
+                priority={priority}
+                className={cn("w-auto", imgClassName)}
             />
         );
     }
@@ -33,10 +46,8 @@ function SiteLogo({
 
     return (
         <span className={textClassName}>
-            {siteConfig.logo.name}
-            <span className={highlightClassName}>
-                {siteConfig.logo.nameHighlight}
-            </span>
+            {logo.name}
+            <span className={highlightClassName}>{logo.nameHighlight}</span>
         </span>
     );
 }

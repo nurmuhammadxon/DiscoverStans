@@ -47,7 +47,7 @@ export async function Footer({ lng }: { lng: string }) {
             <div className="mx-auto max-w-7xl px-4 py-16 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
 
                 <div>
-                    <SiteLogo textClassName="text-xl font-bold tracking-tight" highlightClassName="text-accent" />
+                    <SiteLogo full imgClassName="h-auto w-52" />
                     <p className="mt-3 text-sm text-primary-foreground/70 leading-relaxed">
                         {about}
                     </p>
