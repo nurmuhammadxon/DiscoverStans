@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useT } from "next-i18next/client";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { MapPin, Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,12 +13,12 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { useAuth } from "@/contexts/AuthContext";
 import { cn } from "@/lib/utils";
 import { loginSchema, registerSchema, type LoginValues, type RegisterValues } from "@/lib/validations/auth";
-import { siteConfig } from "@/lib/site-config";
 import { showSuccess, showError } from "@/lib/toast";
 import { Loading } from "@/components/_components/loading";
 import { isAdminUser } from "@/lib/auth";
 import { useParams } from "next/navigation";
 import type { User } from "@/types";
+import { SiteLogo } from "@/components/shared/site-logo";
 
 export default function LoginPage() {
     const { t } = useT("auth");
@@ -115,9 +115,8 @@ export default function LoginPage() {
 
             <div className="relative z-10 w-full max-w-md">
                 <div className="text-center mb-8">
-                    <div className="inline-flex items-center gap-2 text-white font-bold text-2xl mb-2">
-                        <MapPin className="h-6 w-6 text-accent" />
-                        {siteConfig.logo.name}<span className="text-accent">{siteConfig.logo.nameHighlight}</span>
+                    <div className="mb-3 flex justify-center">
+                        <SiteLogo variant="light" imgClassName="h-14" />
                     </div>
                     <p className="text-white/70 text-sm">{t("subtitle")}</p>
                 </div>

@@ -35,7 +35,6 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/contexts/AuthContext";
-import { SiteLogo } from "../shared/site-logo";
 import { siteConfig } from "@/lib/site-config";
 
 const LANGUAGES = [
@@ -82,14 +81,8 @@ export function AppSidebar() {
         <Sidebar collapsible="icon">
             <SidebarHeader>
                 <div className="flex items-center gap-2 px-2 py-1.5">
-                    <SiteLogo
-                        imgClassName="h-8 w-8 rounded-md object-contain shrink-0"
-                        fallback={
-                            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground font-bold text-sm shrink-0">
-                                {siteConfig.logo.initials}
-                            </div>
-                        }
-                    />
+                    {/* eslint-disable-next-line @next/next/no-img-element -- kichik kvadrat belgi */}
+                    <img src={siteConfig.logo.icon} alt="" className="h-8 w-8 rounded-md shrink-0" />
                     <div className="flex flex-col leading-tight group-data-[collapsible=icon]:hidden">
                         <span className="text-base font-bold tracking-tight">
                             {siteConfig.logo.name}<span className="text-accent">{siteConfig.logo.nameHighlight}</span>
