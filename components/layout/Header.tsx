@@ -21,6 +21,8 @@ import { cn, localizedHref } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
 import { isAdminUser } from "@/lib/auth";
 import { SiteLogo } from "../shared/site-logo";
+import { WinterGarland } from "@/components/seasonal/WinterGarland";
+import { useWinter } from "@/hooks/use-winter";
 
 const NAV_LINKS = [
   { href: "/", key: "nav.home" },
@@ -74,6 +76,7 @@ export function Header() {
   const isDarkHeroRoute =
     pathWithoutLocale.length <= 1 && DARK_HERO_ROUTES.includes(pathWithoutLocale[0] ?? "");
   const isTransparent = isDarkHeroRoute && !scrolled;
+  const winter = useWinter();
 
   function switchLocale(locale: string) {
     const rest = pathWithoutLocale.join("/");
@@ -87,6 +90,7 @@ export function Header() {
         : "bg-background/85 backdrop-blur-xl shadow-[0_1px_0_0_var(--border),0_8px_24px_-12px_rgb(0_0_0/0.15)]"
         }`}
     >
+      {winter && <WinterGarland />}
       <nav className="mx-auto max-w-7xl px-4 flex items-center justify-between h-16 md:h-20">
         <Link href={withLocale("/")} className="flex items-center gap-2 shrink-0">
           <SiteLogo

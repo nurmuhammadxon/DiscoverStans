@@ -313,3 +313,38 @@
   background-clip: text;
   color: transparent;
 }
+
+/* ── Qishki / Yangi yil bezagi (components/seasonal) ── */
+.winter-bulb {
+  width: 7px;
+  height: 11px;
+  margin-left: -3.5px;
+  border-radius: 50% 50% 45% 45%;
+  background: var(--bulb);
+  box-shadow: 0 0 6px 1px var(--bulb), 0 0 14px 2px color-mix(in oklab, var(--bulb) 55%, transparent);
+  animation: bulb-twinkle 2.4s ease-in-out infinite;
+}
+.winter-bulb::before {
+  content: "";
+  position: absolute;
+  left: 1.5px;
+  top: -3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 1px;
+  background: rgb(51 65 85);
+}
+@keyframes bulb-twinkle {
+  0%, 100% { opacity: 1; filter: brightness(1.15); }
+  50% { opacity: 0.35; filter: brightness(0.8); box-shadow: none; }
+}
+.new-year-badge {
+  animation: badge-glow 3.2s ease-in-out infinite;
+}
+@keyframes badge-glow {
+  0%, 100% { box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.35), 0 0 0 0 rgb(253 230 138 / 0); }
+  50% { box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.35), 0 0 22px 2px rgb(253 230 138 / 0.35); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .winter-bulb, .new-year-badge { animation: none; }
+}

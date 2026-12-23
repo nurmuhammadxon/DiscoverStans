@@ -9,6 +9,8 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useLocalizedHref } from "@/hooks/use-localized-href";
 import { HeroSearch } from "./HeroSearch";
+import { HeroFrost, NewYearBadge, SnowDrift } from "@/components/seasonal/HeroWinter";
+import { useWinter } from "@/hooks/use-winter";
 
 // Har bir slayd uchun yorqin, kunduzgi rasm (Unsplash — bepul litsenziya)
 const u = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=2400&q=80`;
@@ -33,6 +35,7 @@ const ROTATE_INTERVAL = 6500;
 export function Hero() {
     const { t } = useT("home");
     const withLocale = useLocalizedHref();
+    const winter = useWinter();
     const [index, setIndex] = useState(0);
     // Oldingi slayd ham so'nib bo'lguncha zoom animatsiyasini saqlaydi (aks holda rasm "sakraydi")
     const [prevIndex, setPrevIndex] = useState<number | null>(null);
@@ -91,6 +94,7 @@ export function Hero() {
                 {/* Matn o'qilishi uchun yengil qoraytirish — rasm yorqin qoladi */}
                 <div className="absolute inset-0 z-2 bg-linear-to-r from-black/55 via-black/15 to-transparent" />
                 <div className="absolute inset-0 z-2 bg-linear-to-t from-black/60 via-transparent to-black/25" />
+                {winter && <HeroFrost />}
             </div>
             <div className="hidden md:flex flex-col items-center gap-3 absolute right-6 top-1/2 -translate-y-1/2 z-20">
                 <Button
@@ -141,6 +145,7 @@ export function Hero() {
             </div>
             <div className="relative z-10 flex-1 flex items-center pt-28">
                 <div className="mx-auto max-w-7xl px-4 w-full">
+                    {winter && <NewYearBadge />}
                     <div className="flex items-center gap-2 text-white text-base font-medium tracking-wide uppercase mb-4">
                         <MapPin className="h-4 w-4" />
                         {t("hero.eyebrow")}
@@ -178,6 +183,7 @@ export function Hero() {
                     </div>
                 </div>
             </div>
+            {winter && <SnowDrift />}
             <HeroSearch />
         </section>
     );

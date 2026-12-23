@@ -21,5 +21,9 @@
     "legal": "Huquqiy ma'lumot",
     "offer": "Ommaviy oferta",
     "privacy": "Maxfiylik siyosati"
+  },
+  "winter": {
+    "snow_off": "Qorni o'chirish",
+    "snow_on": "Qorni yoqish"
   }
 }

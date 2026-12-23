@@ -21,5 +21,9 @@
         "legal": "Legal",
         "offer": "Public Offer",
         "privacy": "Privacy Policy"
+    },
+    "winter": {
+        "snow_off": "Turn off snow",
+        "snow_on": "Turn on snow"
     }
 }
