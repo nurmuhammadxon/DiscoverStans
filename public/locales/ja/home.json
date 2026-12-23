@@ -1,6 +1,7 @@
 {
     "hero": {
         "eyebrow": "ウズベキスタン・サマルカンド",
+        "new_year_badge": "{{year}}年 あけましておめでとう！",
         "slide_1_title": "レギスタンの神秘を探る",
         "slide_1_subtitle": "千年の歴史が、いま目の前に",
         "slide_2_title": "シルクロードがあなたを待っています",

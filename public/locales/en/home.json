@@ -1,6 +1,7 @@
 {
     "hero": {
         "eyebrow": "Samarkand, Uzbekistan",
+        "new_year_badge": "Happy New Year {{year}}!",
         "slide_1_title": "Discover the secrets of Registan",
         "slide_1_subtitle": "A thousand years of heritage, right before your eyes",
         "slide_2_title": "The Silk Road awaits you",

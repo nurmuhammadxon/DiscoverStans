@@ -21,5 +21,9 @@
         "legal": "Rechtliches",
         "offer": "Öffentliches Angebot",
         "privacy": "Datenschutzerklärung"
+    },
+    "winter": {
+        "snow_off": "Schnee ausschalten",
+        "snow_on": "Schnee einschalten"
     }
 }
