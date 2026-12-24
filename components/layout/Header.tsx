@@ -30,6 +30,7 @@ const NAV_LINKS = [
   { href: "/about", key: "nav.about" },
   { href: "/services", key: "nav.service" },
   { href: "/faq", key: "nav.faq" },
+  { href: "/blog", key: "nav.blog" },
   { href: "/contact", key: "nav.contact" },
 ];
 

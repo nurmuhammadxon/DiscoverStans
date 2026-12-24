@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { getAllTours } from "@/lib/api";
+import { getAllTours, getBlogPosts } from "@/lib/api";
 
 const BASE_URL = "https://www.discover-stans.uz";
-const STATIC_PATHS = ["", "/tours", "/about", "/services", "/faq", "/contact"];
+const STATIC_PATHS = ["", "/tours", "/about", "/services", "/faq", "/blog", "/contact"];
 const LOCALES = ["en", "uz", "ru", "de", "ja"];
 const TOURS_TIMEOUT_MS = 8000;
 
@@ -52,6 +52,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     } catch (error) {
         // If the backend is down, still serve the static pages instead of a 500.
         console.error("sitemap: failed to load tours", error);
+    }
+
+    try {
+        const posts = await withTimeout(getBlogPosts("en"), TOURS_TIMEOUT_MS);
+        for (const lng of LOCALES) {
+            for (const post of posts) {
+                entries.push({
+                    url: localizedUrl(`/blog/${post.slug}`, lng),
+                    lastModified: post.published_at ? new Date(post.published_at) : new Date(),
+                    changeFrequency: "monthly",
+                    priority: 0.6,
+                });
+            }
+        }
+    } catch (error) {
+        console.error("sitemap: failed to load blog posts", error);
     }
 
     return entries;

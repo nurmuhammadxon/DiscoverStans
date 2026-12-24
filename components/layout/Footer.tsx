@@ -11,6 +11,7 @@ const QUICK_LINKS = [
     { href: "/tours", key: "nav.tours" },
     { href: "/about", key: "nav.about" },
     { href: "/faq", key: "nav.faq" },
+    { href: "/blog", key: "nav.blog" },
     { href: "/contact", key: "nav.contact" },
 ];
 

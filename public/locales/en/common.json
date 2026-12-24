@@ -6,6 +6,7 @@
         "service": "Service",
         "contact": "Contact",
         "faq": "FAQ",
+        "blog": "Blog",
         "login": "Log in",
         "book": "Book a tour",
         "admin_panel": "Admin panel",
@@ -26,5 +27,17 @@
     "winter": {
         "snow_off": "Turn off snow",
         "snow_on": "Turn on snow"
+    },
+    "blog": {
+        "eyebrow": "Blog",
+        "title": "Travel notes from Central Asia",
+        "subtitle": "Guides, tips and stories for planning your trip to Uzbekistan and its neighbours.",
+        "empty": "New articles are coming soon.",
+        "read_time": "{{count}} min read",
+        "back": "All articles",
+        "cta_title": "Ready to see it yourself?",
+        "cta_button": "Browse tours",
+        "meta_title": "Blog",
+        "meta_description": "Travel guides, tips and stories about Uzbekistan and Central Asia from the Discover Stans team."
     }
 }

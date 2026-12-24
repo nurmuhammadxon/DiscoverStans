@@ -6,6 +6,7 @@
         "service": "Leistungen",
         "contact": "Kontakt",
         "faq": "FAQ",
+        "blog": "Blog",
         "login": "Anmelden",
         "book": "Tour buchen",
         "admin_panel": "Admin-Bereich",
@@ -26,5 +27,17 @@
     "winter": {
         "snow_off": "Schnee ausschalten",
         "snow_on": "Schnee einschalten"
+    },
+    "blog": {
+        "eyebrow": "Blog",
+        "title": "Reisenotizen aus Zentralasien",
+        "subtitle": "Reiseführer, Tipps und Geschichten für Ihre Reise nach Usbekistan und in die Nachbarländer.",
+        "empty": "Neue Artikel folgen in Kürze.",
+        "read_time": "{{count}} Min. Lesezeit",
+        "back": "Alle Artikel",
+        "cta_title": "Möchten Sie es selbst erleben?",
+        "cta_button": "Touren ansehen",
+        "meta_title": "Blog",
+        "meta_description": "Reiseführer, Tipps und Geschichten über Usbekistan und Zentralasien vom Discover-Stans-Team."
     }
 }
