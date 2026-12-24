@@ -102,7 +102,6 @@ export function BookingCard({ tourId, price, currency, usdRate, labels }: Bookin
                 bookingNumber: booking.booking_number,
                 tourId,
                 value: Number(booking.total_price),
-                currency: booking.currency,
                 refCode: booking.ref_code,
                 promoCode: booking.promo_code,
             });
