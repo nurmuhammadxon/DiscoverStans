@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getT } from "next-i18next/server";
 import { BookOpen } from "lucide-react";
-import { getBlogPosts } from "@/lib/api";
+import { getAllBlogPosts } from "@/lib/blog-posts";
 import { localeAlternates, localePath, localizedHref } from "@/lib/utils";
 import { BlogCard } from "@/components/blog/BlogCard";
 import type { BlogListItem } from "@/types";
@@ -31,12 +31,7 @@ export default async function BlogPage({ params }: Props) {
     const { lng } = await params;
     const { t } = await getT("common", { lng });
 
-    let posts: BlogListItem[] = [];
-    try {
-        posts = await getBlogPosts(lng);
-    } catch {
-        posts = [];
-    }
+    const posts: BlogListItem[] = await getAllBlogPosts(lng);
 
     return (
         <section className="min-h-screen bg-background pt-28 md:pt-36 pb-16">
