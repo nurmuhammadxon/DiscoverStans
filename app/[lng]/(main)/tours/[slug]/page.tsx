@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import { getMediaUrl } from "@/lib/media";
 import { getUsdRate } from "@/lib/currency";
 import type { Tour } from "@/types";
+import { buildTourJsonLd, jsonLdString } from "@/lib/tour-jsonld";
 import { TourGallery } from "@/components/tours/TourGallery";
 import { ReviewsSection } from "@/components/tours/ReviewsSection";
 import { TourBookingPanel } from "@/components/tours/TourBookingPanel";
@@ -113,8 +114,15 @@ export default async function TourDetailPage({ params }: Props) {
             : null,
     ].filter((x): x is NonNullable<typeof x> => x !== null);
 
+    const jsonLd = buildTourJsonLd(tour, {
+        lng,
+        title,
+        description: localizedText(tour.short_description ?? tour.description, lng),
+    });
+
     return (
         <div className="min-h-screen bg-background pt-28 md:pt-32 pb-20">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
             <div className="mx-auto max-w-7xl px-4">
                 <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4">
                     {countryName && (
