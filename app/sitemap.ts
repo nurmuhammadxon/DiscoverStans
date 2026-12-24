@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { getAllTours, getBlogPosts } from "@/lib/api";
+import { getAllTours } from "@/lib/api";
+import { getAllBlogPosts } from "@/lib/blog-posts";
 
 const BASE_URL = "https://www.discover-stans.uz";
 const STATIC_PATHS = ["", "/tours", "/about", "/services", "/faq", "/blog", "/contact"];
@@ -55,12 +56,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
 
     try {
-        const posts = await withTimeout(getBlogPosts("en"), TOURS_TIMEOUT_MS);
+        const posts = await withTimeout(getAllBlogPosts("en"), TOURS_TIMEOUT_MS);
         for (const lng of LOCALES) {
             for (const post of posts) {
+                // Bitta tilda yozilgan maqola faqat o'sha til manzilida
+                if (post.language && post.language !== lng) continue;
+                const modified = post.updated_at ?? post.published_at;
                 entries.push({
                     url: localizedUrl(`/blog/${post.slug}`, lng),
-                    lastModified: post.published_at ? new Date(post.published_at) : new Date(),
+                    lastModified: modified ? new Date(modified) : new Date(),
                     changeFrequency: "monthly",
                     priority: 0.6,
                 });

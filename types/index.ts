@@ -292,6 +292,14 @@ export interface BlogListItem {
     cover_image?: string | null;
     read_time_minutes?: number | null;
     published_at?: string | null;
+    /** Faqat repodagi maqolalarda (content/blog/*.md) */
+    updated_at?: string | null;
+    excerpt?: string | null;
+    category?: string | null;
+    meta_title?: string | null;
+    meta_description?: string | null;
+    /** Maqola yozilgan til (masalan "en"); berilmasa barcha tillarda */
+    language?: string | null;
 }
 
 export interface BlogPost extends BlogListItem {

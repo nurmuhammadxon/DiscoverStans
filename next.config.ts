@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
         remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
     },
     outputFileTracingIncludes: {
-        "/**": ["./public/locales/**"],
+        "/**": ["./public/locales/**", "./content/blog/**"],
     },
 };
 

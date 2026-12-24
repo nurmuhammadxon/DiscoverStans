@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Clock } from "lucide-react";
 import type { BlogListItem } from "@/types";
-import { getMediaUrl } from "@/lib/media";
+import { blogImageUrl } from "@/lib/blog";
 
 export function BlogCard({
     post,
@@ -14,7 +14,7 @@ export function BlogCard({
     readTimeLabel?: string;
     dateLabel?: string;
 }) {
-    const cover = getMediaUrl(post.cover_image) ?? "/images/tours_image.png";
+    const cover = blogImageUrl(post.cover_image) ?? "/images/tours_image.png";
     return (
         <Link
             href={href}
@@ -30,9 +30,13 @@ export function BlogCard({
                 />
             </div>
             <div className="flex flex-1 flex-col gap-3 p-5">
+                {post.category && (
+                    <span className="text-xs font-bold uppercase tracking-wide text-accent">{post.category}</span>
+                )}
                 <h2 className="text-lg font-semibold leading-snug text-primary group-hover:text-accent transition-colors">
                     {post.title}
                 </h2>
+                {post.excerpt && <p className="text-sm text-muted-foreground line-clamp-3">{post.excerpt}</p>}
                 <div className="mt-auto flex items-center gap-3 text-xs text-muted-foreground">
                     {dateLabel && <time dateTime={post.published_at ?? undefined}>{dateLabel}</time>}
                     {readTimeLabel && (
