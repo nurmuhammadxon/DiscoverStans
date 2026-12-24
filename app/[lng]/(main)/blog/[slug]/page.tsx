@@ -7,7 +7,7 @@ import remarkGfm from "remark-gfm";
 import { ArrowLeft, Clock } from "lucide-react";
 import { getBlogPostBySlug } from "@/lib/blog-posts";
 import { siteConfig } from "@/lib/site-config";
-import { blogImageUrl, blogJsonLdString, formatBlogDate } from "@/lib/blog";
+import { blogImageUrl, blogJsonLdString, extractFaq, formatBlogDate } from "@/lib/blog";
 import { localeAlternates, localePath, localizedHref } from "@/lib/utils";
 import type { BlogPost } from "@/types";
 
@@ -98,11 +98,26 @@ export default async function BlogPostPage({ params }: Props) {
             logo: { "@type": "ImageObject", url: `${siteConfig.siteUrl}/icon.png` },
         },
     };
+    const faq = extractFaq(post.content);
+    const faqJsonLd = faq.length
+        ? {
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: faq.map((f) => ({
+                  "@type": "Question",
+                  name: f.question,
+                  acceptedAnswer: { "@type": "Answer", text: f.answer },
+              })),
+          }
+        : null;
     const date = formatBlogDate(post.published_at, lng);
 
     return (
         <article className="min-h-screen bg-background pt-28 md:pt-36 pb-16">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: blogJsonLdString(jsonLd) }} />
+            {faqJsonLd && (
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: blogJsonLdString(faqJsonLd) }} />
+            )}
             <div className="mx-auto max-w-3xl px-4">
                 <Link
                     href={localizedHref(lng, "/blog")}
@@ -131,7 +146,7 @@ export default async function BlogPostPage({ params }: Props) {
                     </div>
                 )}
                 <div
-                    className="prose prose-neutral prose-lg max-w-none mt-10
+                    className="prose prose-quoteless prose-neutral prose-lg max-w-none mt-10
                         prose-headings:text-primary prose-headings:font-semibold
                         prose-a:text-accent prose-a:no-underline hover:prose-a:underline
                         prose-img:rounded-xl prose-img:mb-2 prose-table:text-base
