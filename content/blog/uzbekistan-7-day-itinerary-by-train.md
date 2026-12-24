@@ -61,7 +61,7 @@ Bukhara is slower and more intimate than Samarkand. The old centre is compact, s
 
 Begin at Lyabi-Hauz, a 17th-century pool shaded by old mulberry trees. Continue through the covered trading domes to the Kalyan Minaret, built in 1127 and still the landmark of the city. The Ark, once the fortress of Bukhara's emirs, is a few minutes further. Finish in the park at the Samanid Mausoleum, a small brick building from the 10th century that many architects consider the best in Uzbekistan.
 
-![The Kalyan Minaret and the dome of Mir-i-Arab Madrasah in Bukhara](https://commons.wikimedia.org/wiki/Special:FilePath/Kalan_Minaret_02.jpg?width=1600)
+![The Kalyan Minaret and the dome of Mir-i-Arab Madrasah in Bukhara](/images/blog/uzbekistan-7-day-itinerary-by-train/04-kalyan-minaret-bukhara.jpg)
 *Kalyan Minaret and Mir-i-Arab Madrasah, Bukhara. Photo: Bgag, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kalan_Minaret_02.jpg)*
 
 Keep the second day loose. Visit Sitorai Mohi-Hosa, the last emir's summer palace, or simply drink tea and look at carpets. Our [Bukhara heritage walk](https://www.discover-stans.uz/tours/legends-of-ancient-bukhara-heritage-walk) starts from $30 and is a good way to get your bearings on the first afternoon.
@@ -72,7 +72,7 @@ The daily high-speed train leaves Bukhara at about 11:00 and reaches Khiva at ab
 
 Stay the night inside or next to the walls. Day visitors leave in the afternoon, and the lanes become quiet. The next morning, see the Juma Mosque with its forest of carved wooden columns, the Kukhna Ark and the short, turquoise Kalta Minor minaret. A [guided Khiva city tour](https://www.discover-stans.uz/tours/khiva-city-tour) starts from $80, entrance fees included.
 
-![The turquoise-tiled Kalta Minor minaret in Khiva](https://commons.wikimedia.org/wiki/Special:FilePath/Kalta_Minor_01.jpg?width=1600)
+![The turquoise-tiled Kalta Minor minaret in Khiva](/images/blog/uzbekistan-7-day-itinerary-by-train/05-kalta-minor-khiva.jpg)
 *Kalta Minor, Khiva. Photo: Bgag, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kalta_Minor_01.jpg)*
 
 To finish, fly from Urgench, the nearest airport, back to Tashkent. The direct train back leaves Khiva at about 07:00 and takes around eight hours, so choose it only if you can add a night.

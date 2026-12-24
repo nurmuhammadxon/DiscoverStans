@@ -22,7 +22,7 @@ If you have seen photos of a crater filled with flames, know that most of them a
 
 Is it still worth going? We think so, as long as you go for the whole experience: a vast crater glowing in complete darkness, no city for hours around, and a night in a yurt under the stars. Nobody can say how long the fire will last, so do not leave it for "someday".
 
-![Flames covering the floor of the Darvaza gas crater after dark in 2010](https://commons.wikimedia.org/wiki/Special:FilePath/The_Door_to_Hell.jpg?width=1600)
+![Flames covering the floor of the Darvaza gas crater after dark in 2010](/images/blog/darvaza-gas-crater-from-khiva/02-darvaza-crater-night-2010.jpg)
 *The crater in April 2010. The fire is much weaker today. Photo: flydime, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Door_to_Hell.jpg)*
 
 ## What the crater is
