@@ -67,7 +67,9 @@
         "title": "Тип цены",
         "from": "от",
         "min_people": "Мин",
-        "max_people": "Макс"
+        "max_people": "Макс",
+        "for_people": "Для {{range}} чел.",
+        "no_fit": "Для {{count}} чел. нет подходящей цены. Измените число взрослых или детей либо свяжитесь с нами."
     },
     "what_to_expect": "Чего ожидать",
     "meals_included": "Питание",
@@ -81,5 +83,6 @@
     "duration_minutes": "мин",
     "som_currency": "сум",
     "prev_page": "Назад",
-    "next_page": "Далее"
+    "next_page": "Далее",
+    "booking_confirmed": "Бронирование {{number}} принято. Итого: {{total}}."
 }

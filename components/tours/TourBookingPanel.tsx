@@ -3,7 +3,10 @@
 import { useState } from "react";
 import { PricingOptions } from "./PricingOptions";
 import { BookingCard } from "./BookingCard";
+import { partySize, pickOption } from "@/lib/pricing";
 import type { Tour, TourPricingOption } from "@/types";
+
+const DEFAULT_ADULTS = 2;
 
 interface TourBookingPanelProps {
     tour: Tour;
@@ -15,6 +18,7 @@ interface TourBookingPanelProps {
         min_people: string;
         max_people: string;
         som_currency: string;
+        for_people: string;
     };
     bookingLabels: {
         from: string;
@@ -35,26 +39,46 @@ interface TourBookingPanelProps {
         promo_applied: string;
         promo_invalid: string;
         discount: string;
+        no_fit: string;
+        confirmed: string;
     };
 }
 
 export function TourBookingPanel({ tour, lng, usdRate, pricingLabels, bookingLabels }: TourBookingPanelProps) {
-    const hasPricingOptions = tour.pricing_options && tour.pricing_options.length > 0;
+    const options = tour.pricing_options ?? [];
+    const hasPricingOptions = options.length > 0;
 
-    const [selected, setSelected] = useState<TourPricingOption | null>(
-        hasPricingOptions ? tour.pricing_options![0] : null
+    const [adults, setAdults] = useState(DEFAULT_ADULTS);
+    const [children, setChildren] = useState(0);
+    // Sahifa ochilganda ham odam soniga mos narx turi tanlanadi
+    const [selected, setSelected] = useState<TourPricingOption | null>(() =>
+        hasPricingOptions ? pickOption(options, DEFAULT_ADULTS, null) : null,
     );
 
-    const activePrice = selected ? selected.price : Number(tour.price);
+    const people = partySize(adults, children);
+
+    function changeParty(nextAdults: number, nextChildren: number) {
+        setAdults(nextAdults);
+        setChildren(nextChildren);
+        if (hasPricingOptions) {
+            setSelected((current) => pickOption(options, partySize(nextAdults, nextChildren), current) ?? current);
+        }
+    }
+
+    const fits =
+        !hasPricingOptions ||
+        (selected !== null && pickOption([selected], people, null) !== null);
+    const activePrice = selected ? Number(selected.price) : Number(tour.price);
     const activeCurrency = selected ? selected.currency : tour.currency;
 
     return (
         <div className="space-y-5">
             {hasPricingOptions && (
                 <PricingOptions
-                    options={tour.pricing_options!}
+                    options={options}
                     selectedId={selected?.id ?? null}
                     onSelect={setSelected}
+                    people={people}
                     lng={lng}
                     usdRate={usdRate}
                     labels={pricingLabels}
@@ -62,10 +86,15 @@ export function TourBookingPanel({ tour, lng, usdRate, pricingLabels, bookingLab
             )}
             <BookingCard
                 tourId={tour.id}
+                lng={lng}
                 price={activePrice}
                 currency={activeCurrency}
                 usdRate={usdRate}
                 pricingOptionId={selected?.id}
+                adults={adults}
+                childrenCount={children}
+                onPartyChange={changeParty}
+                blockedReason={fits ? null : bookingLabels.no_fit.replace("{{count}}", String(people))}
                 labels={bookingLabels}
             />
         </div>

@@ -65,7 +65,9 @@
         "title": "Preisart",
         "from": "ab",
         "min_people": "Min.",
-        "max_people": "Max."
+        "max_people": "Max.",
+        "for_people": "Für {{range}} Personen",
+        "no_fit": "Für {{count}} Reisende gibt es keinen Preis. Ändern Sie die Zahl der Erwachsenen oder Kinder oder kontaktieren Sie uns."
     },
     "what_to_expect": "Was Sie erwartet",
     "meals_included": "Mahlzeiten inklusive",
@@ -80,5 +82,6 @@
     "total": "Gesamt",
     "som_currency": "UZS",
     "prev_page": "Zurück",
-    "next_page": "Weiter"
+    "next_page": "Weiter",
+    "booking_confirmed": "Buchung {{number}} eingegangen. Gesamt: {{total}}."
 }

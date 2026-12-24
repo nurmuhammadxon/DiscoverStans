@@ -65,7 +65,9 @@
         "title": "Narx turi",
         "from": "dan",
         "min_people": "Min",
-        "max_people": "Max"
+        "max_people": "Max",
+        "for_people": "{{range}} kishi uchun",
+        "no_fit": "{{count}} kishi uchun narx yo'q. Kattalar yoki bolalar sonini o'zgartiring yoki biz bilan bog'laning."
     },
     "what_to_expect": "Nimalarni kutish mumkin",
     "meals_included": "Ovqatlanish",
@@ -80,5 +82,6 @@
     "total": "Jami",
     "som_currency": "so'm",
     "prev_page": "Oldingi",
-    "next_page": "Keyingi"
+    "next_page": "Keyingi",
+    "booking_confirmed": "{{number}} raqamli buyurtma qabul qilindi. Jami: {{total}}."
 }

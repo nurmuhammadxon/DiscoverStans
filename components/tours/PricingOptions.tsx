@@ -4,12 +4,15 @@ import { Users, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { localizedText } from "@/lib/utils";
 import { formatSom } from "@/lib/currency";
+import { optionFits, peopleRange } from "@/lib/pricing";
 import type { TourPricingOption } from "@/types";
 
 interface PricingOptionsProps {
     options: TourPricingOption[];
     selectedId: string | null;
     onSelect: (option: TourPricingOption) => void;
+    /** Formadagi odam soni (kattalar + bolalar): mos kelmagan narx turi tanlanmaydi */
+    people: number;
     lng: string;
     usdRate: number;
     labels: {
@@ -18,10 +21,11 @@ interface PricingOptionsProps {
         min_people: string;
         max_people: string;
         som_currency: string;
+        for_people: string;
     };
 }
 
-export function PricingOptions({ options, selectedId, onSelect, lng, usdRate, labels }: PricingOptionsProps) {
+export function PricingOptions({ options, selectedId, onSelect, people, lng, usdRate, labels }: PricingOptionsProps) {
     if (!options || options.length === 0) return null;
 
     return (
@@ -31,17 +35,23 @@ export function PricingOptions({ options, selectedId, onSelect, lng, usdRate, la
                 {options.map((option) => {
                     const isSelected = option.id === selectedId;
                     const label = localizedText(option.label, lng);
+                    const fits = optionFits(option, people);
+                    const range = peopleRange(option);
 
                     return (
                         <button
                             key={option.id}
                             type="button"
-                            onClick={() => onSelect(option)}
+                            onClick={() => fits && onSelect(option)}
+                            disabled={!fits}
+                            aria-pressed={isSelected}
                             className={cn(
-                                "relative block h-auto w-full text-left rounded-xl border-2 p-4 whitespace-normal transition-colors cursor-pointer",
+                                "relative block h-auto w-full text-left rounded-xl border-2 p-4 whitespace-normal transition-colors",
                                 isSelected
                                     ? "border-primary bg-primary/5"
-                                    : "border-border hover:border-primary/40"
+                                    : fits
+                                      ? "border-border hover:border-primary/40 cursor-pointer"
+                                      : "border-border opacity-50 cursor-not-allowed"
                             )}
                         >
                             {isSelected && (
@@ -60,11 +70,9 @@ export function PricingOptions({ options, selectedId, onSelect, lng, usdRate, la
                             <p className="text-xs text-muted-foreground">
                                 ≈ {formatSom(Number(option.price), usdRate)} {labels.som_currency}
                             </p>
-                            {(option.min_people || option.max_people) && (
+                            {range && (
                                 <p className="text-xs text-muted-foreground mt-1">
-                                    {option.min_people && `${labels.min_people}: ${option.min_people}`}
-                                    {option.min_people && option.max_people && " · "}
-                                    {option.max_people && `${labels.max_people}: ${option.max_people}`}
+                                    {labels.for_people.replace("{{range}}", range)}
                                 </p>
                             )}
                         </button>

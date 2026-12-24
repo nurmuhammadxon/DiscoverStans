@@ -65,7 +65,9 @@
         "title": "Price type",
         "from": "from",
         "min_people": "Min",
-        "max_people": "Max"
+        "max_people": "Max",
+        "for_people": "For {{range}} people",
+        "no_fit": "No price is available for {{count}} travellers. Change the number of adults or children, or contact us."
     },
     "what_to_expect": "What to expect",
     "meals_included": "Meals included",
@@ -80,5 +82,6 @@
     "total": "Total",
     "som_currency": "UZS",
     "prev_page": "Previous",
-    "next_page": "Next"
+    "next_page": "Next",
+    "booking_confirmed": "Booking {{number}} received. Total: {{total}}."
 }

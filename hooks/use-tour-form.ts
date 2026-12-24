@@ -50,6 +50,17 @@ function toMultiLang(value?: string | { uz?: string; ru?: string; en?: string } 
     return { uz: value.uz ?? "", ru: value.ru ?? "", en: value.en ?? "" };
 }
 
+/** ID ro'yxati: to'g'ridan-to'g'ri berilgan bo'lsa o'sha, aks holda obyektlardan. Ma'lumot yo'q bo'lsa - null. */
+function idsFrom(ids?: string[] | null, objects?: unknown[] | null): string[] | null {
+    if (Array.isArray(ids)) return ids;
+    if (Array.isArray(objects)) {
+        return objects
+            .map((o) => (o && typeof o === "object" && "id" in o ? String((o as { id: unknown }).id) : ""))
+            .filter(Boolean);
+    }
+    return null;
+}
+
 function listToText(list?: string[]) {
     return (list ?? []).join("\n");
 }
@@ -95,8 +106,12 @@ export function useTourForm(initialData?: AdminTourDetail) {
     const [minAge, setMinAge] = useState<number>(initialData?.min_age ?? 0);
     const [fitnessLevel, setFitnessLevel] = useState<number>(initialData?.fitness_level ?? 1);
 
-    const [countryIds, setCountryIds] = useState<string[]>(initialData?.country_ids ?? []);
-    const [destinationIds, setDestinationIds] = useState<string[]>(initialData?.destination_ids ?? []);
+    // GET /tours/{slug} country_ids/destination_ids bermaydi, faqat countries/destinations obyektlarini.
+    // Ular bo'lmasa forma bo'sh ochilib, saqlashda turning mamlakati o'chib ketardi.
+    const initialCountryIds = idsFrom(initialData?.country_ids, initialData?.countries);
+    const initialDestinationIds = idsFrom(initialData?.destination_ids, initialData?.destinations);
+    const [countryIds, setCountryIds] = useState<string[]>(initialCountryIds ?? []);
+    const [destinationIds, setDestinationIds] = useState<string[]>(initialDestinationIds ?? []);
 
     function toggleCountry(id: string) {
         setCountryIds((prev) =>
@@ -311,7 +326,15 @@ export function useTourForm(initialData?: AdminTourDetail) {
         setIsSaving(true);
         try {
             if (isEdit && initialData) {
-                await updateTour(initialData.id, payload);
+                // PATCH: formada ko'rinmaydigan yoki bazadan yuklanmagan maydonlar yuborilmaydi,
+                // backend ularni o'zgartirmaydi (kunlik dastur shu formada tahrirlanmaydi).
+                const patch: Partial<TourPayload> = { ...payload };
+                delete patch.itinerary;
+                if (initialCountryIds === null) delete patch.country_ids;
+                if (initialDestinationIds === null) delete patch.destination_ids;
+                // Ochiq API is_active bermaydi: foydalanuvchi o'zgartirmagan bo'lsa yubormaymiz
+                if (typeof initialData.is_active !== "boolean" && isActive === true) delete patch.is_active;
+                await updateTour(initialData.id, patch);
                 showSuccess(t("form.update_success"));
             } else {
                 await createTour(payload);
