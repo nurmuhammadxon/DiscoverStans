@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { createBooking, validatePromoCode } from "@/lib/api";
 import { getRefCode } from "@/lib/ref";
-import { trackEvent } from "@/lib/analytics";
+import { trackBooking } from "@/lib/analytics";
 import { showSuccess, showError } from "@/lib/toast";
 import { formatSom } from "@/lib/currency";
 
@@ -98,13 +98,13 @@ export function BookingCard({ tourId, price, currency, usdRate, labels }: Bookin
                 ...(refCode ? { ref_code: refCode } : {}),
                 ...(promoCode ? { promo_code: promoCode } : {}),
             });
-            trackEvent("booking_submitted", {
-                booking_number: booking.booking_number,
-                tour_id: tourId,
+            trackBooking({
+                bookingNumber: booking.booking_number,
+                tourId,
                 value: Number(booking.total_price),
                 currency: booking.currency,
-                ref_code: booking.ref_code ?? undefined,
-                promo_code: booking.promo_code ?? undefined,
+                refCode: booking.ref_code,
+                promoCode: booking.promo_code,
             });
             showSuccess(labels.success);
             clearPromo();

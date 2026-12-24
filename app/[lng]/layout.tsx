@@ -10,6 +10,7 @@ import {
 import NextTopLoader from "nextjs-toploader";
 import { I18nProvider } from "next-i18next/client";
 import { Toaster } from "@/components/ui/sonner";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import i18nConfig from "../../i18n.config";
 import "../globals.css";
 
@@ -262,6 +263,7 @@ export default async function RootLayout({
             position="top-center"
           />
         </I18nProvider>
+        <GoogleAnalytics />
       </body>
     </html>
   );
