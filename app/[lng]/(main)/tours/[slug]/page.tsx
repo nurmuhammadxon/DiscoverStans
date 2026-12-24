@@ -18,6 +18,8 @@ import { TourCard } from "@/components/tours/TourCard";
 import { RouteTimeline } from "@/components/tours/RouteTimeline";
 import { TourItinerary } from "@/components/tours/TourItinerary";
 import { TourIncludedExcluded } from "@/components/tours/TourIncludedExcluded";
+import { TourOperatorNote } from "@/components/tours/TourOperatorNote";
+import { getTourOperatorNote } from "@/lib/tour-notes";
 
 interface Props {
     params: Promise<{ lng: string; slug: string }>;
@@ -88,6 +90,7 @@ export default async function TourDetailPage({ params }: Props) {
     const reviews = tour.reviews ?? [];
     const title = localizedText(tour.title, lng);
     const description = localizedText(tour.description, lng);
+    const operatorNote = getTourOperatorNote(tour);
     const countryName = tour.countries?.[0] ? localizedText(tour.countries[0].name, lng) : "";
 
     const highlights = localizedList(tour.highlights, lng);
@@ -202,6 +205,8 @@ export default async function TourDetailPage({ params }: Props) {
                                         {description}
                                     </p>
                                 </div>
+
+                                {operatorNote && <TourOperatorNote note={operatorNote} />}
 
                                 {highlights.length > 0 && (
                                     <div>
