@@ -5,10 +5,9 @@ import { getT } from "next-i18next/server";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArrowLeft, Clock } from "lucide-react";
-import { getBlogPost } from "@/lib/api";
-import { getMediaUrl } from "@/lib/media";
+import { getBlogPostBySlug } from "@/lib/blog-posts";
 import { siteConfig } from "@/lib/site-config";
-import { blogJsonLdString, formatBlogDate } from "@/lib/blog";
+import { blogImageUrl, blogJsonLdString, formatBlogDate } from "@/lib/blog";
 import { localeAlternates, localePath, localizedHref } from "@/lib/utils";
 import type { BlogPost } from "@/types";
 
@@ -18,13 +17,20 @@ interface Props {
 
 export const revalidate = 600;
 
-async function loadPost(slug: string, lng: string): Promise<BlogPost | null> {
-    try {
-        const post = await getBlogPost(slug, lng);
-        return post && typeof post.content === "string" ? post : null;
-    } catch {
-        return null;
-    }
+function loadPost(slug: string, lng: string): Promise<BlogPost | null> {
+    return getBlogPostBySlug(slug, lng);
+}
+
+/** Bitta tilda yozilgan maqola: canonical o'sha tilga, boshqa tillarga hreflang berilmaydi */
+function postAlternates(post: BlogPost, lng: string) {
+    const path = `/blog/${post.slug}`;
+    if (!post.language) return localeAlternates(lng, path);
+    const own = localePath(post.language, path);
+    return { canonical: own, languages: { [post.language]: own, "x-default": own } };
+}
+
+function absoluteUrl(url: string) {
+    return url.startsWith("http") ? url : `${siteConfig.siteUrl}${url}`;
 }
 
 /** Markdown'dan qisqa tavsif (meta description uchun) */
@@ -42,21 +48,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { lng, slug } = await params;
     const post = await loadPost(slug, lng);
     if (!post) return {};
-    const description = excerpt(post.content);
-    const image = getMediaUrl(post.cover_image) ?? "/images/tours_image.png";
+    const description = post.meta_description || post.excerpt || excerpt(post.content);
+    const image = absoluteUrl(blogImageUrl(post.cover_image) ?? "/images/tours_image.png");
+    const alternates = postAlternates(post, lng);
     return {
-        title: post.title,
+        // meta_title oxirida "| Discover Stans" bor - sayt shablonini qo'shmaymiz
+        title: post.meta_title ? { absolute: post.meta_title } : post.title,
         description,
-        alternates: localeAlternates(lng, `/blog/${slug}`),
+        alternates,
         openGraph: {
-            title: post.title,
+            title: post.meta_title || post.title,
             description,
             type: "article",
-            url: localePath(lng, `/blog/${slug}`),
+            url: alternates.canonical,
             publishedTime: post.published_at ?? undefined,
+            modifiedTime: post.updated_at ?? post.published_at ?? undefined,
             images: [{ url: image, alt: post.title }],
         },
-        twitter: { card: "summary_large_image", title: post.title, description, images: [image] },
+        twitter: { card: "summary_large_image", title: post.meta_title || post.title, description, images: [image] },
     };
 }
 
@@ -66,22 +75,26 @@ export default async function BlogPostPage({ params }: Props) {
     const post = await loadPost(slug, lng);
     if (!post) notFound();
 
-    const cover = getMediaUrl(post.cover_image);
-    const url = `${siteConfig.siteUrl}${localePath(lng, `/blog/${slug}`)}`;
+    const cover = blogImageUrl(post.cover_image);
+    // Muqova matnning o'zida (muallif/litsenziya yozuvi bilan) bo'lsa, tepada qayta ko'rsatmaymiz
+    const coverInContent = !!cover && post.content.includes(cover);
+    const url = `${siteConfig.siteUrl}${postAlternates(post, lng).canonical}`;
+    const published = post.published_at ?? undefined;
     const jsonLd = {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         headline: post.title,
-        description: excerpt(post.content),
-        ...(cover ? { image: [cover] } : {}),
-        ...(post.published_at ? { datePublished: post.published_at } : {}),
-        inLanguage: lng,
+        description: post.meta_description || post.excerpt || excerpt(post.content),
+        ...(cover ? { image: [absoluteUrl(cover)] } : {}),
+        ...(published ? { datePublished: published, dateModified: post.updated_at ?? published } : {}),
+        ...(post.category ? { articleSection: post.category } : {}),
+        inLanguage: post.language ?? lng,
         mainEntityOfPage: url,
         url,
-        author: { "@type": "Organization", name: "DiscoverStans", url: siteConfig.siteUrl },
+        author: { "@type": "Organization", name: "Discover Stans", url: siteConfig.siteUrl },
         publisher: {
             "@type": "Organization",
-            name: "DiscoverStans",
+            name: "Discover Stans",
             logo: { "@type": "ImageObject", url: `${siteConfig.siteUrl}/icon.png` },
         },
     };
@@ -98,6 +111,9 @@ export default async function BlogPostPage({ params }: Props) {
                     <ArrowLeft className="h-4 w-4" />
                     {t("blog.back")}
                 </Link>
+                {post.category && (
+                    <p className="text-accent text-sm font-bold tracking-wide uppercase mb-3">{post.category}</p>
+                )}
                 <h1 className="text-3xl md:text-5xl font-semibold text-primary leading-tight">{post.title}</h1>
                 <div className="mt-4 flex items-center gap-4 text-sm text-muted-foreground">
                     {date && <time dateTime={post.published_at ?? undefined}>{date}</time>}
@@ -108,7 +124,7 @@ export default async function BlogPostPage({ params }: Props) {
                         </span>
                     ) : null}
                 </div>
-                {cover && (
+                {cover && !coverInContent && (
                     <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-2xl bg-muted">
                         {/* eslint-disable-next-line @next/next/no-img-element -- rasmlar turli hostlardan */}
                         <img src={cover} alt={post.title} className="absolute inset-0 h-full w-full object-cover" />
@@ -118,10 +134,19 @@ export default async function BlogPostPage({ params }: Props) {
                     className="prose prose-neutral prose-lg max-w-none mt-10
                         prose-headings:text-primary prose-headings:font-semibold
                         prose-a:text-accent prose-a:no-underline hover:prose-a:underline
-                        prose-img:rounded-xl"
+                        prose-img:rounded-xl prose-img:mb-2 prose-table:text-base
+                        [&_p:has(>img)>em]:block [&_p:has(>img)>em]:text-sm [&_p:has(>img)>em]:text-muted-foreground"
                 >
                     {/* Matn Markdown formatida; xom HTML ko'rsatilmaydi (xavfsizlik uchun) */}
-                    <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
+                    <ReactMarkdown
+                        remarkPlugins={[remarkGfm]}
+                        components={{
+                            // eslint-disable-next-line @next/next/no-img-element -- rasmlar turli hostlardan
+                            img: ({ src, alt }) => <img src={typeof src === "string" ? src : undefined} alt={alt ?? ""} loading="lazy" decoding="async" />,
+                        }}
+                    >
+                        {post.content}
+                    </ReactMarkdown>
                 </div>
 
                 <div className="mt-14 rounded-2xl bg-primary px-6 py-8 text-center text-primary-foreground">
