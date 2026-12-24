@@ -2,7 +2,7 @@ import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 import Cookies from "js-cookie";
 import type {
     User, LoginPayload, RegisterPayload, AuthTokens,
-    Tour, Country, Destination, Booking, Review, PaginatedResponse, PromoCode,
+    Tour, Country, Destination, Booking, Review, PaginatedResponse, PromoCode, BlogListItem, BlogPost,
     AdminTourDetail, TourPayload,
     LocalizedText,
     SiteStats,
@@ -215,6 +215,13 @@ export async function getAllTours(params: Record<string, string | number | undef
 
 export const getTourBySlug = (slug: string, lang: string) =>
     api.get<unknown, Tour>(`/tours/${slug}`, { params: { lang: backendLang(lang) } });
+
+// ===== Blog =====
+export const getBlogPosts = (lang: string) =>
+    api.get<unknown, BlogListItem[]>("/blogs", { params: { lang: backendLang(lang) } });
+
+export const getBlogPost = (slug: string, lang: string) =>
+    api.get<unknown, BlogPost>(`/blogs/${encodeURIComponent(slug)}`, { params: { lang: backendLang(lang) } });
 
 export const getCountries = () =>
     api.get<unknown, Country[]>("/countries");

@@ -6,6 +6,7 @@
     "service": "Xizmatlar",
     "contact": "Aloqa",
         "faq": "Savollar",
+    "blog": "Blog",
     "login": "Kirish",
     "book": "Tur band qilish",
     "admin_panel": "Admin panel",
@@ -26,5 +27,17 @@
   "winter": {
     "snow_off": "Qorni o'chirish",
     "snow_on": "Qorni yoqish"
+  },
+  "blog": {
+    "eyebrow": "Blog",
+    "title": "Markaziy Osiyodan sayohat qaydlari",
+    "subtitle": "O'zbekiston va qo'shni davlatlarga sayohatni rejalashtirish uchun qo'llanmalar, maslahatlar va hikoyalar.",
+    "empty": "Yangi maqolalar tez orada.",
+    "read_time": "{{count}} daqiqada o'qiladi",
+    "back": "Barcha maqolalar",
+    "cta_title": "O'z ko'zingiz bilan ko'rishni xohlaysizmi?",
+    "cta_button": "Turlarni ko'rish",
+    "meta_title": "Blog",
+    "meta_description": "Discover Stans jamoasidan O'zbekiston va Markaziy Osiyo bo'yicha sayohat qo'llanmalari va maslahatlar."
   }
 }

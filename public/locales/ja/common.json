@@ -6,6 +6,7 @@
         "service": "サービス",
         "contact": "お問い合わせ",
         "faq": "FAQ",
+        "blog": "ブログ",
         "login": "ログイン",
         "book": "ツアーを予約",
         "admin_panel": "管理画面",
@@ -26,5 +27,17 @@
     "winter": {
         "snow_off": "雪をオフ",
         "snow_on": "雪をオン"
+    },
+    "blog": {
+        "eyebrow": "ブログ",
+        "title": "中央アジア旅行記",
+        "subtitle": "ウズベキスタンと周辺国への旅を計画するためのガイド、ヒント、ストーリー。",
+        "empty": "新しい記事を近日公開予定です。",
+        "read_time": "{{count}}分で読めます",
+        "back": "記事一覧",
+        "cta_title": "実際に訪れてみませんか？",
+        "cta_button": "ツアーを見る",
+        "meta_title": "ブログ",
+        "meta_description": "Discover Stans チームによるウズベキスタンと中央アジアの旅行ガイドとヒント。"
     }
 }
