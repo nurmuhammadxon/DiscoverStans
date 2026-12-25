@@ -64,7 +64,9 @@
         "title": "料金タイプ",
         "from": "から",
         "min_people": "最少",
-        "max_people": "最大"
+        "max_people": "最大",
+        "for_people": "{{range}}名様向け",
+        "no_fit": "{{count}}名様でご利用いただける料金がありません。大人・子どもの人数を変更するか、お問い合わせください。"
     },
     "what_to_expect": "ツアーの内容",
     "meals_included": "食事付き",
@@ -79,5 +81,6 @@
     "total": "合計",
     "som_currency": "UZS",
     "prev_page": "前へ",
-    "next_page": "次へ"
+    "next_page": "次へ",
+    "booking_confirmed": "ご予約 {{number}} を受け付けました。合計: {{total}}"
 }

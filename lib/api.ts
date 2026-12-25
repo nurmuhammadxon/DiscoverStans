@@ -240,6 +240,8 @@ export interface CreateBookingPayload {
     num_adults: number;
     num_children: number;
     notes?: string;
+    pricing_option_id?: string;
+    lang?: string;
     ref_code?: string;
     promo_code?: string;
 }

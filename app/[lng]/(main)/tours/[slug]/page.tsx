@@ -323,6 +323,7 @@ export default async function TourDetailPage({ params }: Props) {
                                     min_people: t("pricing.min_people"),
                                     max_people: t("pricing.max_people"),
                                     som_currency: t("som_currency"),
+                                    for_people: t("pricing.for_people", { range: "{{range}}" }),
                                 }}
                                 bookingLabels={{
                                     from: t("from"),
@@ -343,6 +344,8 @@ export default async function TourDetailPage({ params }: Props) {
                                     promo_applied: t("promo_applied", { percent: "{{percent}}" }),
                                     promo_invalid: t("promo_invalid"),
                                     discount: t("discount"),
+                                    no_fit: t("pricing.no_fit", { count: "{{count}}" }),
+                                    confirmed: t("booking_confirmed", { number: "{{number}}", total: "{{total}}" }),
                                 }}
                             />
                         </div>

@@ -50,7 +50,7 @@ export const siteConfig = {
 
     social: {
         instagram: "https://instagram.com/discoverstans",
-        facebook: "https://facebook.com/discoverstans",
+        facebook: "https://www.facebook.com/1457849257419496",
         telegram: "https://t.me/discoverstans",
         youtube: "",
         tiktok: "",

@@ -12,6 +12,7 @@ import { formatSom } from "@/lib/currency";
 
 interface BookingCardProps {
     tourId: string;
+    lng: string;
     price: number;
     currency: string;
     usdRate: number;
@@ -34,14 +35,37 @@ interface BookingCardProps {
         promo_applied: string;
         promo_invalid: string;
         discount: string;
+        no_fit: string;
+        confirmed: string;
     };
     pricingOptionId?: string;
+    adults: number;
+    childrenCount: number;
+    onPartyChange: (adults: number, children: number) => void;
+    /** Tanlangan narx turi odam soniga mos kelmasa - sabab; bron tugmasi o'chadi */
+    blockedReason: string | null;
 }
 
-export function BookingCard({ tourId, price, currency, usdRate, labels }: BookingCardProps) {
+function todayIso(): string {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+export function BookingCard({
+    tourId,
+    lng,
+    price,
+    currency,
+    usdRate,
+    labels,
+    pricingOptionId,
+    adults,
+    childrenCount: children,
+    onPartyChange,
+    blockedReason,
+}: BookingCardProps) {
     const [date, setDate] = useState("");
-    const [adults, setAdults] = useState(2);
-    const [children, setChildren] = useState(0);
+    const [confirmed, setConfirmed] = useState<string | null>(null);
     const [fullName, setFullName] = useState("");
     const [email, setEmail] = useState("");
     const [phone, setPhone] = useState("");
@@ -82,7 +106,9 @@ export function BookingCard({ tourId, price, currency, usdRate, labels }: Bookin
 
     async function handleBook(e: React.FormEvent) {
         e.preventDefault();
+        if (blockedReason) return;
         setIsSubmitting(true);
+        setConfirmed(null);
         const refCode = getRefCode();
         // "Qo'llash" bosilmagan bo'lsa ham kiritilgan kod yuboriladi - backend uni tekshiradi
         const promoCode = promo?.code ?? (promoInput.trim().toUpperCase() || undefined);
@@ -95,6 +121,8 @@ export function BookingCard({ tourId, price, currency, usdRate, labels }: Bookin
                 tour_date: date,
                 num_adults: adults,
                 num_children: children,
+                lang: lng,
+                ...(pricingOptionId ? { pricing_option_id: pricingOptionId } : {}),
                 ...(refCode ? { ref_code: refCode } : {}),
                 ...(promoCode ? { promo_code: promoCode } : {}),
             });
@@ -106,6 +134,12 @@ export function BookingCard({ tourId, price, currency, usdRate, labels }: Bookin
                 promoCode: booking.promo_code,
             });
             showSuccess(labels.success);
+            // Yakuniy summa - backend hisoblagan total_price (sahifadagi hisob emas)
+            setConfirmed(
+                labels.confirmed
+                    .replace("{{number}}", booking.booking_number)
+                    .replace("{{total}}", `$${Number(booking.total_price).toFixed(0)} ${booking.currency ?? currency}`),
+            );
             clearPromo();
             setFullName("");
             setEmail("");
@@ -159,6 +193,7 @@ export function BookingCard({ tourId, price, currency, usdRate, labels }: Bookin
                         type="date"
                         value={date}
                         onChange={(e) => setDate(e.target.value)}
+                        min={todayIso()}
                         className="pl-9"
                         required
                     />
@@ -175,7 +210,7 @@ export function BookingCard({ tourId, price, currency, usdRate, labels }: Bookin
                             min={1}
                             value={adults}
                             onFocus={(e) => e.target.select()}
-                            onChange={(e) => setAdults(e.target.value === "" ? 0 : Number(e.target.value))}
+                            onChange={(e) => onPartyChange(e.target.value === "" ? 0 : Number(e.target.value), children)}
                         />
                     </div>
                     <div>
@@ -185,7 +220,7 @@ export function BookingCard({ tourId, price, currency, usdRate, labels }: Bookin
                             min={0}
                             value={children}
                             onFocus={(e) => e.target.select()}
-                            onChange={(e) => setChildren(e.target.value === "" ? 0 : Number(e.target.value))}
+                            onChange={(e) => onPartyChange(adults, e.target.value === "" ? 0 : Number(e.target.value))}
                         />
                     </div>
                 </div>
@@ -246,23 +281,41 @@ export function BookingCard({ tourId, price, currency, usdRate, labels }: Bookin
                 <div className="flex items-center justify-between text-sm pt-2 border-t border-border">
                     <span className="text-muted-foreground">{labels.total}</span>
                     <div className="text-right">
-                        <span className="font-bold text-primary block">
-                            ${total.toFixed(0)} {currency}
-                        </span>
-                        <span className="text-xs text-muted-foreground">
-                            ≈ {formatSom(total, usdRate)} {labels.som_currency}
-                        </span>
+                        {blockedReason ? (
+                            <span className="font-bold text-muted-foreground block">—</span>
+                        ) : (
+                            <>
+                                <span className="font-bold text-primary block">
+                                    ${total.toFixed(0)} {currency}
+                                </span>
+                                <span className="text-xs text-muted-foreground">
+                                    ≈ {formatSom(total, usdRate)} {labels.som_currency}
+                                </span>
+                            </>
+                        )}
                     </div>
                 </div>
 
+                {blockedReason && (
+                    <p role="alert" className="text-sm text-destructive">
+                        {blockedReason}
+                    </p>
+                )}
+
                 <Button
                     type="submit"
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || !!blockedReason}
                     className="w-full rounded-full bg-accent text-accent-foreground hover:bg-accent/90 gap-2"
                 >
                     {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
                     {isSubmitting ? labels.booking : labels.book_now}
                 </Button>
+
+                {confirmed && (
+                    <p role="status" className="rounded-lg bg-primary/5 px-3 py-2 text-sm text-primary">
+                        {confirmed}
+                    </p>
+                )}
             </form>
         </div>
     );
