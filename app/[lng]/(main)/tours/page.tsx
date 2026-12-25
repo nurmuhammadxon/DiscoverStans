@@ -10,6 +10,11 @@ import { Reveal } from "@/components/shared/reveal";
 
 const PAGE_SIZE = 24;
 
+
+// Filtrlar (?country=, ?search=) har so'rovda o'qiladi; backend javoblari baribir
+// lib/api.ts dagi fetch keshida 5 daqiqa turadi, shuning uchun sahifa tez.
+export const dynamic = "force-dynamic";
+
 interface Props {
     params: Promise<{ lng: string }>;
     searchParams: Promise<{

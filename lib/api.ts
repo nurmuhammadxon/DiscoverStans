@@ -204,6 +204,7 @@ async function publicGet<T>(path: string, params: Record<string, string | number
     const res = await fetch(`${API_URL}${path}${query ? `?${query}` : ""}`, {
         next: { revalidate: PUBLIC_REVALIDATE_SECONDS },
         headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(30000),
     });
     if (!res.ok) {
         let detail = `HTTP ${res.status}`;

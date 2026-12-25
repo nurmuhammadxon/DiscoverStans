@@ -5,7 +5,6 @@ import {
   initServerI18next,
   getT,
   getResources,
-  generateI18nStaticParams,
 } from "next-i18next/server";
 import NextTopLoader from "nextjs-toploader";
 import { I18nProvider } from "next-i18next/client";
@@ -224,8 +223,10 @@ export async function generateMetadata({
   };
 }
 
+// Bo'sh ro'yxat: sahifalar build vaqtida emas, birinchi so'rovda yig'ilib keshlanadi (ISR).
+// Build backend'ga bog'liq bo'lmaydi (Render uyg'onishini kutib, build vaqti tugab qolmaydi).
 export async function generateStaticParams() {
-  return generateI18nStaticParams();
+  return [];
 }
 
 export default async function RootLayout({
