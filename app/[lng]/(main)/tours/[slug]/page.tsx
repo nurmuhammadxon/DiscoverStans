@@ -11,6 +11,7 @@ import { buildTourJsonLd, jsonLdString } from "@/lib/tour-jsonld";
 import { TourGallery } from "@/components/tours/TourGallery";
 import { ReviewsSection } from "@/components/tours/ReviewsSection";
 import { TourBookingPanel } from "@/components/tours/TourBookingPanel";
+import { MobileBookingBar } from "@/components/tours/MobileBookingBar";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
@@ -25,16 +26,25 @@ interface Props {
     params: Promise<{ lng: string; slug: string }>;
 }
 
+// ISR: sahifa birinchi so'rovda yig'iladi va keshlanadi, 5 daqiqada yangilanadi
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+    return [];
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { lng, slug } = await params;
 
     let tour;
     try {
         tour = await getTourBySlug(slug, lng);
-    } catch {
+    } catch (err) {
+        // Yo'q tur: sahifa oqimi boshlanmasdan 404 status qaytishi uchun shu yerda
+        if ((err as { status?: number })?.status === 404) notFound();
         return {};
     }
-    if (!tour) return {};
+    if (!tour) notFound();
 
     const title = localizedText(tour.title, lng);
     const description =
@@ -91,6 +101,8 @@ export default async function TourDetailPage({ params }: Props) {
     const title = localizedText(tour.title, lng);
     const description = localizedText(tour.description, lng);
     const operatorNote = getTourOperatorNote(tour);
+    const optionPrices = (tour.pricing_options ?? []).map((o) => Number(o.price)).filter((p) => p > 0);
+    const priceFrom = optionPrices.length ? Math.min(...optionPrices) : Number(tour.price);
     const countryName = tour.countries?.[0] ? localizedText(tour.countries[0].name, lng) : "";
 
     const highlights = localizedList(tour.highlights, lng);
@@ -124,7 +136,7 @@ export default async function TourDetailPage({ params }: Props) {
     });
 
     return (
-        <div className="min-h-screen bg-background pt-28 md:pt-32 pb-20">
+        <div className="min-h-screen bg-background pt-28 md:pt-32 pb-28 lg:pb-20">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
             <div className="mx-auto max-w-7xl px-4">
                 <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4">
@@ -312,7 +324,7 @@ export default async function TourDetailPage({ params }: Props) {
                         </div>
                     </div>
                     <div className="lg:col-span-1">
-                        <div className="sticky top-28">
+                        <div id="booking" className="sticky top-28 scroll-mt-24">
                             <TourBookingPanel
                                 tour={tour}
                                 lng={lng}
@@ -372,6 +384,12 @@ export default async function TourDetailPage({ params }: Props) {
                     </div>
                 )}
             </div>
+            <MobileBookingBar
+                priceFrom={priceFrom}
+                currency={tour.currency}
+                targetId="booking"
+                labels={{ from: t("from"), per_person: t("per_person"), book_now: t("book_now") }}
+            />
         </div>
     );
 }

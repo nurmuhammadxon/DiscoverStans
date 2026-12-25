@@ -236,7 +236,9 @@ export default async function RootLayout({
   params: Promise<{ lng: string }>;
 }) {
   const { lng } = await params;
-  const { i18n } = await getT();
+  // lng ni beramiz: aks holda getT() headers()/cookies() o'qiydi va butun sayt
+  // har so'rovda qaytadan yig'iladi (no-store), ISR/kesh ishlamaydi.
+  const { i18n } = await getT(undefined, { lng });
 
   if (process.env.NODE_ENV === "development") {
     await i18n.reloadResources(

@@ -17,6 +17,13 @@ export function TawkChat() {
     <Script id="tawk-to" strategy="lazyOnload">
       {`
         var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+        // Telefonda chat tugmasini yuqoriroq qo'yamiz: tur sahifasidagi pastki bron paneliga joy qoladi
+        Tawk_API.customStyle = {
+          visibility: {
+            mobile: { position: "br", xOffset: 12, yOffset: 88 },
+            desktop: { position: "br", xOffset: 20, yOffset: 20 }
+          }
+        };
         (function () {
           var s1 = document.createElement("script");
           s1.async = true;

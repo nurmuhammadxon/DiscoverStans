@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useParams, usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/site-config";
 
@@ -48,13 +49,26 @@ export function WhatsAppButton() {
     const message = isTourPage ? `${text.tour} ${siteConfig.siteUrl}${pathname}` : text.general;
     const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
+    // Bosh ekrandagi tugmalarni ("View tours") yopmasligi uchun sahifa biroz pastga
+    // aylantirilgandan keyingina chiqadi. Telefonda umuman ko'rsatilmaydi: u yerda chat
+    // tugmasi (tawk.to) va tur sahifasidagi bron paneli bor, WhatsApp futerda.
+    const [scrolled, setScrolled] = useState(false);
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 480);
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
+    }, []);
+
     return (
         <a
             href={href}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={text.label}
-            className="wa-float group fixed bottom-5 left-5 z-50 flex items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/20 transition-[transform,box-shadow] duration-300 hover:scale-105 hover:shadow-xl hover:shadow-[#25D366]/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366] sm:bottom-6 sm:left-6"
+            aria-hidden={!scrolled}
+            tabIndex={scrolled ? 0 : -1}
+            className={`${scrolled ? "md:flex" : "md:hidden"} hidden wa-float group fixed bottom-5 left-5 z-50 items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/20 transition-[transform,box-shadow] duration-300 hover:scale-105 hover:shadow-xl hover:shadow-[#25D366]/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366] sm:bottom-6 sm:left-6`}
         >
             <span className="wa-float-ring" aria-hidden="true" />
             <span className="relative flex h-14 w-14 items-center justify-center">
