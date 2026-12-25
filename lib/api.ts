@@ -183,6 +183,43 @@ export async function logoutRequest() {
 }
 
 /** Backend kontenti faqat uz/ru/en tillarida. Boshqa tillar (de, ja) uchun inglizcha so'raymiz. */
+// ===== Ochiq ma'lumot: serverda kesh bilan =====
+/** Ochiq GET so'rovlar serverda shuncha soniya keshlanadi (admin o'zgarishi saytda shu vaqtgacha kechikadi). */
+export const PUBLIC_REVALIDATE_SECONDS = 300;
+
+/**
+ * Serverda: Next.js fetch keshi (revalidate) orqali, har so'rovda backend'ga bormaydi.
+ * Brauzerda: odatdagi axios.
+ */
+async function publicGet<T>(path: string, params: Record<string, string | number | undefined> = {}): Promise<T> {
+    const clean = Object.fromEntries(
+        Object.entries(params).filter(([, v]) => v !== undefined && v !== "")
+    ) as Record<string, string | number>;
+    if (typeof window !== "undefined") {
+        return (await api.get(path, { params: clean })) as unknown as T;
+    }
+    const query = new URLSearchParams(
+        Object.entries(clean).map(([k, v]) => [k, String(v)])
+    ).toString();
+    const res = await fetch(`${API_URL}${path}${query ? `?${query}` : ""}`, {
+        next: { revalidate: PUBLIC_REVALIDATE_SECONDS },
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(30000),
+    });
+    if (!res.ok) {
+        let detail = `HTTP ${res.status}`;
+        try {
+            const body = await res.json();
+            if (typeof body?.detail === "string") detail = body.detail;
+        } catch {
+            // javob JSON emas
+        }
+        const error: ApiError = Object.assign(new Error(detail), { status: res.status });
+        throw error;
+    }
+    return (await res.json()) as T;
+}
+
 const BACKEND_LANGS = ["uz", "ru", "en"];
 export function backendLang(lang?: string) {
     if (!lang) return lang;
@@ -195,7 +232,7 @@ export function getTours(params: Record<string, string | number | undefined> = {
             ([, v]) => v !== undefined
         )
     );
-    return api.get<unknown, PaginatedResponse<Tour>>("/tours", { params: filteredParams });
+    return publicGet<PaginatedResponse<Tour>>("/tours", filteredParams);
 }
 
 /** Backend bitta so'rovda ko'pi bilan 50 ta tur qaytaradi (page_size <= 50). */
@@ -214,22 +251,20 @@ export async function getAllTours(params: Record<string, string | number | undef
 }
 
 export const getTourBySlug = (slug: string, lang: string) =>
-    api.get<unknown, Tour>(`/tours/${slug}`, { params: { lang: backendLang(lang) } });
+    publicGet<Tour>(`/tours/${encodeURIComponent(slug)}`, { lang: backendLang(lang) });
 
 // ===== Blog =====
 export const getBlogPosts = (lang: string) =>
-    api.get<unknown, BlogListItem[]>("/blogs", { params: { lang: backendLang(lang) } });
+    publicGet<BlogListItem[]>("/blogs", { lang: backendLang(lang) });
 
 export const getBlogPost = (slug: string, lang: string) =>
-    api.get<unknown, BlogPost>(`/blogs/${encodeURIComponent(slug)}`, { params: { lang: backendLang(lang) } });
+    publicGet<BlogPost>(`/blogs/${encodeURIComponent(slug)}`, { lang: backendLang(lang) });
 
 export const getCountries = () =>
-    api.get<unknown, Country[]>("/countries");
+    publicGet<Country[]>("/countries");
 
 export const getDestinations = (countryId?: string) =>
-    api.get<unknown, Destination[]>("/destinations", {
-        params: countryId ? { country_id: countryId } : undefined,
-    });
+    publicGet<Destination[]>("/destinations", { country_id: countryId });
 
 export interface CreateBookingPayload {
     tour_id: string;
@@ -347,7 +382,7 @@ export const autoCompleteBookings = () =>
     api.post<unknown, { message: string }>("/bookings/auto-complete");
 
 export const getAllReviews = async (): Promise<Review[]> => {
-    const res = await api.get<unknown, Review[] | { items: Review[] }>("/reviews");
+    const res = await publicGet<Review[] | { items: Review[] }>("/reviews");
     if (Array.isArray(res)) return res;
     return res?.items ?? [];
 };
@@ -388,7 +423,7 @@ export const deleteDestination = (destinationId: string) =>
     api.delete<unknown, void>(`/destinations/${destinationId}`);
 
 export const getSiteStats = () =>
-    api.get<unknown, SiteStats>("/site-stats");
+    publicGet<SiteStats>("/site-stats");
 
 export const updateSiteStats = (payload: UpdateSiteStatsPayload) =>
     api.patch<unknown, SiteStats>("/site-stats", payload);

@@ -17,6 +17,10 @@ interface Props {
 
 export const revalidate = 600;
 
+export async function generateStaticParams() {
+    return [];
+}
+
 function loadPost(slug: string, lng: string): Promise<BlogPost | null> {
     return getBlogPostBySlug(slug, lng);
 }

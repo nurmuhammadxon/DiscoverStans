@@ -5,7 +5,6 @@ import {
   initServerI18next,
   getT,
   getResources,
-  generateI18nStaticParams,
 } from "next-i18next/server";
 import NextTopLoader from "nextjs-toploader";
 import { I18nProvider } from "next-i18next/client";
@@ -224,8 +223,10 @@ export async function generateMetadata({
   };
 }
 
+// Bo'sh ro'yxat: sahifalar build vaqtida emas, birinchi so'rovda yig'ilib keshlanadi (ISR).
+// Build backend'ga bog'liq bo'lmaydi (Render uyg'onishini kutib, build vaqti tugab qolmaydi).
 export async function generateStaticParams() {
-  return generateI18nStaticParams();
+  return [];
 }
 
 export default async function RootLayout({
@@ -236,7 +237,9 @@ export default async function RootLayout({
   params: Promise<{ lng: string }>;
 }) {
   const { lng } = await params;
-  const { i18n } = await getT();
+  // lng ni beramiz: aks holda getT() headers()/cookies() o'qiydi va butun sayt
+  // har so'rovda qaytadan yig'iladi (no-store), ISR/kesh ishlamaydi.
+  const { i18n } = await getT(undefined, { lng });
 
   if (process.env.NODE_ENV === "development") {
     await i18n.reloadResources(

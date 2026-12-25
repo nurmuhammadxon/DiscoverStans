@@ -67,7 +67,7 @@ Buyurtmachi tomonidan saytda ro'yxatdan o'tish, buyurtma (booking) shakllantiris
 
 6.1. Buyurtmachi tur boshlanishidan kamida **7 (yetti) kun oldin** yozma (elektron pochta yoki Telegram orqali) murojaat qilib, buyurtmani bekor qilishi mumkin — bunda to'langan mablag'ning **100%** qaytariladi.
 
-6.2. Tur boshlanishiga **3–6 kun** qolganda bekor qilinganda — to'langan mablag'ning **50%** qaytariladi.
+6.2. Tur boshlanishiga **7 kundan kam, lekin kamida 48 soat** qolganda bekor qilinganda — to'langan mablag'ning **50%** qaytariladi.
 
 6.3. Tur boshlanishiga **48 soatdan kam** vaqt qolganda yoki Buyurtmachi turga kelmagan taqdirda — mablag' qaytarilmaydi, bundan tabiiy ofat, kasallik (tibbiy hujjat asosida) yoki boshqa force-major holatlari mustasno.
 
@@ -181,7 +181,7 @@ By registering on the website, placing a booking, or making a payment, the Custo
 
 6.1. If the Customer cancels a booking in writing (via email or Telegram) at least **7 (seven) days** before the tour start date, **100%** of the paid amount will be refunded.
 
-6.2. If cancelled **3–6 days** before the tour start date, **50%** of the paid amount will be refunded.
+6.2. If cancelled **less than 7 days but at least 48 hours** before the tour start date, **50%** of the paid amount will be refunded.
 
 6.3. If cancelled **less than 48 hours** before the tour start date, or in case of no-show, the paid amount will not be refunded, except in cases of natural disaster, illness (with supporting medical documentation), or other force majeure circumstances.
 

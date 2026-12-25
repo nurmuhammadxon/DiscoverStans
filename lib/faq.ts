@@ -90,7 +90,7 @@ export const faqCategories: FaqCategory[] = [
             {
                 question: "What is your cancellation policy?",
                 answer: [
-                    "If you cancel in writing (by email or Telegram) at least 7 days before the tour starts, you get a 100% refund. If you cancel 3 to 6 days before, you get a 50% refund. Cancellations less than 48 hours before the start, or a no-show, are not refunded, except for force majeure or illness with medical documents.",
+                    "If you cancel in writing (by email or Telegram) at least 7 days before the tour starts, you get a 100% refund. If you cancel less than 7 days but at least 48 hours before, you get a 50% refund. Cancellations less than 48 hours before the start, or a no-show, are not refunded, except for force majeure or illness with medical documents.",
                     "If we have to cancel a tour, you get a full refund or, if you prefer, a new date. Card refunds usually take 5 to 14 business days.",
                 ],
                 link: { lead: "Read the full terms in our Public Offer at", path: "/oferta" },
